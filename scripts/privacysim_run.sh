@@ -7,6 +7,8 @@ set -euo pipefail
 
 REPO_DIR="${REPO_DIR:-/work/PrivacySIM}"
 SHA=2429c8a1b98d392cb0539ab0dbb49621112c2c74
+DATASET_REVISION=5de159f00bfac2ca2e7f4a50698ead7baf16d6bd
+SCRIPTS_DIR="$(cd "$(dirname "$0")" && pwd)"   # harness scripts live next to this driver (review R-3)
 LOGS="${LOGS:-/work/logs}"
 A100_HOURLY=2.50
 STAGE="${1:?stage: env|data|audit|smoke|full|eval}"
@@ -33,9 +35,11 @@ env)
 
 data)
   cd "$REPO_DIR" && mkdir -p data
+  # Dataset revision PINNED (review D-1): the release must be the audited snapshot.
   python - <<'PY'
 from datasets import load_dataset
-load_dataset("jamesflemings/PrivacySIM", "sampled", split="train").to_csv("data/dataset.csv", index=False)
+load_dataset("jamesflemings/PrivacySIM", "sampled", split="train",
+             revision="5de159f00bfac2ca2e7f4a50698ead7baf16d6bd").to_csv("data/dataset.csv", index=False)
 PY
   python scripts/process_datasets.py --stage prompts
   python - <<'PY'
@@ -52,13 +56,17 @@ PY
 audit)
   # Hard gate. Exits non-zero if the 1,000-participant paired manifest is not exact.
   cd "$REPO_DIR"
-  python "$LOGS/audit_manifest.py" --repo "$REPO_DIR" --out "$LOGS/manifest_audit.json"
+  sha256sum "$SCRIPTS_DIR/audit_manifest.py" "$SCRIPTS_DIR/analyze.py" \
+    "$SCRIPTS_DIR/smoke50.py" "$SCRIPTS_DIR/privacysim_run.sh" \
+    > "$LOGS/harness_sha256.txt"
+  python "$SCRIPTS_DIR/audit_manifest.py" --repo "$REPO_DIR" \
+    --out "$LOGS/manifest_audit.json" --dataset-revision "$DATASET_REVISION"
   ;;
 
 smoke)
   # 50 prompts = 5 studies x 5 participants x 2 arms. Measures throughput, truncation, JSON validity.
   cd "$REPO_DIR"
-  python "$LOGS/smoke50.py" --repo "$REPO_DIR" \
+  python "$SCRIPTS_DIR/smoke50.py" --repo "$REPO_DIR" \
     --input-csv "$REPO_DIR/data/prompts_2types.csv" \
     --out-csv "$LOGS/smoke50_outputs.csv" \
     --per-study 5 --seed 42 --max-tokens 1024 --enable-thinking false \
@@ -86,7 +94,7 @@ eval)
   cd "$REPO_DIR"
   python src/evaluation.py --input-csv data/runs/qwen3.5_27B/outputs.csv \
     --summary-csv data/runs/qwen3.5_27B/evaluation_summary.csv
-  python "$LOGS/analyze.py" data/runs/qwen3.5_27B/outputs.csv "$LOGS/paired_analysis.json" \
-    | tee "$LOGS/paired_analysis.txt"
+  python "$SCRIPTS_DIR/analyze.py" data/runs/qwen3.5_27B/outputs.csv "$LOGS/paired_analysis.json" \
+    --repo "$REPO_DIR" | tee "$LOGS/paired_analysis.txt"
   ;;
 esac

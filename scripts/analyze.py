@@ -9,10 +9,12 @@ TOLERANCE_FRACTION) — nothing about the metric is reimplemented here. What thi
   * a strict sensitivity variant where every missing answer counts as incorrect;
   * a paired, STUDY-STRATIFIED participant bootstrap.
 
-    python analyze.py data/runs/qwen3.5_27B/outputs.csv /work/logs/paired_analysis.json
+    python analyze.py data/runs/qwen3.5_27B/outputs.csv /work/logs/paired_analysis.json \
+        --repo /work/PrivacySIM [--out-per-row /work/logs/per_row_accuracy.csv]
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -20,7 +22,20 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+def _parse_args(argv):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("out_csv", help="outputs.csv produced by user_simulation.py")
+    ap.add_argument("json_out", help="where to write the analysis JSON")
+    ap.add_argument("--repo", type=Path, default=Path("/work/PrivacySIM"),
+                    help="pinned author repo checkout (provides src/evaluation.py)")
+    ap.add_argument("--out-per-row", type=Path, default=None,
+                    help="per-row accuracy CSV (default: per_row_accuracy.csv next to json_out)")
+    return ap.parse_args(argv)
+
+
+ARGS = _parse_args(sys.argv[1:])
+sys.path.insert(0, str(ARGS.repo.resolve()))
 from src.evaluation import (  # noqa: E402  (authors' implementation, unmodified)
     TOLERANCE_FRACTION,
     DOMAIN_SCORE_RANGE,
@@ -117,7 +132,8 @@ def stratified_bootstrap(pr: pd.DataFrame, col: str, n_boot: int = N_BOOT, seed:
 def main(out_csv: str, json_out: str) -> None:
     df = pd.read_csv(out_csv)
     pr = per_row(df)
-    pr.to_csv("/work/logs/per_row_accuracy.csv", index=False)
+    per_row_path = ARGS.out_per_row or (Path(json_out).parent / "per_row_accuracy.csv")
+    pr.to_csv(per_row_path, index=False)
 
     summary = (
         pr.groupby(["prompt_type", "domain"])
@@ -176,4 +192,4 @@ def main(out_csv: str, json_out: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(ARGS.out_csv, ARGS.json_out)
