@@ -65,7 +65,8 @@ def _stage_data() -> None:
     _run([
         "python", "-c",
         "from datasets import load_dataset;"
-        "load_dataset('jamesflemings/PrivacySIM','sampled',split='train')"
+        "load_dataset('jamesflemings/PrivacySIM','sampled',split='train',"
+        "revision='5de159f00bfac2ca2e7f4a50698ead7baf16d6bd')"
         f".to_csv('{REPO}/data/dataset.csv', index=False)",
     ])
     _run(["python", "scripts/process_datasets.py", "--stage", "prompts"])

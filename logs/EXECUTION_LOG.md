@@ -184,3 +184,21 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Frozen checksums (content as of this verification):** PROJECT_STATE.md  ddf9199e2d4789c0e4f8e7546f9f762059fd4e8ee493eb92427cdd744892085; gates/GATE_LEDGER.md e73e958b1ef0d8a6eed308408cfaed6db10b6292ccb6923cd2796229e6f5a829; logs/EXECUTION_LOG.md (E-020 checkpoint content) 3d5a17bda0320cdc0e99cbd4d4266a51dd02939af675e84f0af3e633120fe60 — append-only thereafter, later state via git log; docs/DECISION_LOG.md d0a69aa9587ffd122a8c3d9183d83c25325493a2cd5463d2cf20dad08abb0f0c; metadata/source_manifest.json 96440fab22f16da1973fb9cc510b6d4dddd4e16e30eae90d6de3f658c16adc4b.
 - **Status:** OK. E-020's pending verification is hereby confirmed.
 - **Note:** this entry's own commit is the current repository HEAD (see git log -1); its SHA is necessarily not contained in itself.
+
+---
+
+## E-022 · 2026-12-01T22:07Z → 22:16Z · Kilo · G2 MANIFEST_AUDIT
+- **Action:** apply the six pre-audit corrections (review §9 items 1–4; user-approved) and run the manifest audit on the pinned dataset.
+- **Corrections (branch \ix/privacysim-pre-audit\):** D-1 dataset revision pinned in \privacysim_run.sh\ + \modal_app.py\ and recorded with data-file sha256 in the audit JSON; D-2 ground truth counted with the authors' \map_value\ (totals, per-study totals, label vocabularies, unmapped labels as findings); D-3 pre-declared as D-013 before the run; D-4 uuid5 checked with the authors' \_row_uuid5\, fatal; D-5 per-row checks — stored prompts must equal the authors' builder output exactly, persona block identical outside the two facet lines, placeholder counts 3/1 per row, PE/PA verbatim; R-2 \nalyze.py --repo\ + \sys.path\ fix + per-row output argument; R-3 harness scripts referenced from \SCRIPTS_DIR\ (\$(dirname )\) and sha256-recorded.
+- **Working directory:** \C:\Users\USER\privacysim-audit-work\ (author repo cloned @ \2429c8a1…\); scripts from the GitHub clone \scripts/\.
+- **Environment:** Python 3.12.3, datasets 4.8.5, pandas, huggingface_hub 0.36.2; CPU only; no inference; cost \.
+- **Unit tests (pre-audit, all PASS):** uuid5 nested-derivation equivalence + flat-derivation difference guard; \map_value\ semantics (real labels: healthcare/CGC/agent maps, numeric chatbot, None/NaN/unknown non-mapping); persona reconstruction + placeholder counts + persona-block diff incl. multi-line facet values; \nalyze.py --repo\ import from a foreign cwd; structure-example key-SET equality (audit assertion corrected to key-set semantics — the authors' example preserves their own key order).
+- **Failed attempts (preserved, documented):** Run A — exit 1 \AUDIT FAILED: none_prompt_matches_authors_builder\ (reconstruction dropped the merge-suffixed \domain_none\ column → builder saw no domain). Run B — exit 1 \KeyError: 'previous_experiences'\ (same suffix handling in the verbatim check). Both were audit-code bugs, fixed by mapping every merge-suffixed column back per arm; full detail in the audit evidence \.md\.
+- **Final command:** \python scripts/audit_manifest.py --repo C:\Users\USER\privacysim-audit-work\PrivacySIM --out ...\manifest_audit.json --dataset-revision 5de159f00bfac2ca2e7f4a50698ead7baf16d6bd\
+- **Exit code:** **0** · wall 9.1 s.
+- **Result:** **27/27 checks PASS, 0 findings.** Composition 200/study × 5; question counts uniform (10/10/10/7/10); mappable ground truth **9,400/9,400** exactly (zero unmapped labels, zero zero-mappable users); uuid5 derivation 1,000/1,000 (author function, fatal); prompts byte-equal to the authors' builder for all 1,000 × 2 rows; persona block differs only in the two facet lines; placeholder counts 3/1 per row; PE/PA verbatim; two-arm join exact (matched 1,000, duplicates 0); ground truth identical across arms; healthcare PE strictly informative 200/200.
+- **Status:** **PASS — G2 open.**
+- **Files created:** audit code changes (4 scripts); \outputs/manifest/E-022-manifest-audit/\ on HF (manifest_audit.json sha256 \2130fcf34c0f7285…\-prefixed, manifest_audit.md, run_log.txt, harness_sha256.txt).
+- **Evidence:** HF \outputs/manifest/E-022-manifest-audit/\; data-file hashes recorded in the audit JSON (dataset.csv \691140a0…\, dataset_with_prompts.csv \93539af2…\, prompts_2types.csv \c37b112c…\).
+- **Commits:** branch \ix/privacysim-pre-audit\ → merged to \main\ (SHAs recorded by \git log\ after push).
+- **Cost:** \.
