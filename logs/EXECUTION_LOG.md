@@ -202,3 +202,9 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Evidence:** HF \outputs/manifest/E-022-manifest-audit/\; data-file hashes recorded in the audit JSON (dataset.csv \691140a0…\, dataset_with_prompts.csv \93539af2…\, prompts_2types.csv \c37b112c…\).
 - **Commits:** branch \ix/privacysim-pre-audit\ → merged to \main\ (SHAs recorded by \git log\ after push).
 - **Cost:** \.
+
+## E-022a · 2026-12-01T22:35Z · Kilo · G2 (evidence chain closure)
+- **Action:** record final repository revisions for E-022 and freeze artifact checksums against the published Hub bytes.
+- **Result:** GitHub branch \ix/privacysim-pre-audit\ @ \70d0dc\; GitHub \main\ merge \cdf567c\; HF sync commits \ 05e178\ → \3e6c827\ (HF HEAD \3e6c827\; content identical to local evidence modulo CRLF normalisation, verified). \checksums.txt\ added to \outputs/manifest/E-022-manifest-audit/\; artifact-manifest hashes ART-017…ART-020 re-frozen against the published Hub bytes.
+- **Exit code:** 0 (all verifications green).
+- **Status:** OK. G2 evidence chain complete.
