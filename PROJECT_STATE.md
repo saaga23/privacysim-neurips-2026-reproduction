@@ -70,7 +70,7 @@ Full findings with evidence: `reviews/LOR_PROTOCOL_REVIEW.md` (HF) and the revie
 
 | Item | Value |
 |------|-------|
-| Latest GitHub commit (control docs) | this bootstrap commit — see `git log -1` (previous: `f57a8b2`) |
+| Latest GitHub commit (control docs) | `89b2e01` (bootstrap `ac53e65` + execution-log addition; `git log -1` is authoritative) |
 | Latest Hugging Face revision | `b5a21dba7e22bb74965cbeb56742f4f12b76facd` (schema docs); memory files mirrored next |
 | Latest audit/run ID | Trackio `schema-registration` run `0c157592b40a4eceb519579a8f3fa44a` (infra; no experiment run exists) |
 | Experiments completed | **none** — no inference, no GPU, no accuracy number exists |
