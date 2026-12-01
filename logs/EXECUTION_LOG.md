@@ -173,3 +173,14 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Exit code:** to be confirmed by the post-commit verification entry (E-021 will record the final SHAs).
 - **Status:** OK (pending final verification).
 - **Cost:** $0.
+
+---
+
+## E-021 · 2026-12-01 ≈22:50Z · Kilo · verification (memory bootstrap)
+- **Action:** verify the memory bootstrap (E-020): preservation, revisions, JSON validity, frozen checksums.
+- **Command:** SHA-256 re-comparison of the six HF root files vs GitHub scripts; GitHub/HF API state checks; JSON parse of both manifests.
+- **Exit code:** 0.
+- **Result:** five scripts byte-identical HF↔GitHub (MATCH × 5); .gitattributes present; HF dataset card updated intentionally (task-required); GitHub HEAD e400769e4fa0d4f7aeff449a3dc609ef446699ea (public, main); HF HEAD 4a786144e9f215ddf01e229ac1f7eaad012f02c5 (29 files; artifact manifest + source manifest + ledger mirror present); both manifests parse as valid JSON (16 registered artifacts).
+- **Frozen checksums (content as of this verification):** PROJECT_STATE.md  ddf9199e2d4789c0e4f8e7546f9f762059fd4e8ee493eb92427cdd744892085; gates/GATE_LEDGER.md e73e958b1ef0d8a6eed308408cfaed6db10b6292ccb6923cd2796229e6f5a829; logs/EXECUTION_LOG.md (E-020 checkpoint content) 3d5a17bda0320cdc0e99cbd4d4266a51dd02939af675e84f0af3e633120fe60 — append-only thereafter, later state via git log; docs/DECISION_LOG.md d0a69aa9587ffd122a8c3d9183d83c25325493a2cd5463d2cf20dad08abb0f0c; metadata/source_manifest.json 96440fab22f16da1973fb9cc510b6d4dddd4e16e30eae90d6de3f658c16adc4b.
+- **Status:** OK. E-020's pending verification is hereby confirmed.
+- **Note:** this entry's own commit is the current repository HEAD (see git log -1); its SHA is necessarily not contained in itself.
