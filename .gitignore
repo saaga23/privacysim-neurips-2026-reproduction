@@ -21,7 +21,8 @@ hf_cache/
 
 # Datasets, model weights and other large artifacts live on the Hub, not here
 data/
-logs/
+logs/*
+!logs/EXECUTION_LOG.md
 *.csv
 *.parquet
 *.safetensors

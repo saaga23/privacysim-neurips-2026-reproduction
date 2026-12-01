@@ -1,0 +1,175 @@
+# EXECUTION_LOG.md — append-only execution history
+
+Canonical location: this GitHub repository. Entries are appended; historical
+entries are never rewritten. Corrections are new entries that reference the
+older attempt. Exit codes were not systematically captured before E-020 (the
+log's own bootstrap); where absent this is stated and the operation is instead
+evidenced by durable artifacts (commit SHAs, checksums, API-verified states).
+
+Environment baseline (all sessions, unless noted): Windows 10 (win32),
+PowerShell 5.1, Python 3.12.3, Git 2.40.0, hf CLI 1.20.1, huggingface_hub
+0.36.2, datasets 4.8.5, transformers 4.41.2, modal 1.5.1, trackio 0.45.1
+(isolated venv with huggingface_hub 2.5.0 for Trackio operations only).
+Working directories: HF clone `C:\Users\USER\Downloads\Neurips paper hackathon`;
+GitHub clone `C:\Users\USER\Downloads\privacysim-neurips-2026-reproduction`.
+Agents: Kilo unless stated. Cost: $0 unless noted.
+
+---
+
+## E-001 · 2026-11-30 ≈21:53Z · Kilo · G0
+- **Action:** verify PrivacySIM eligibility in the official claim list.
+- **Command:** `datasets.load_dataset('Neurips-2026-MLIntern-Repro/papers')` match on `arxiv_id == '2605.12147'`.
+- **Exit code:** not captured (pre-log era).
+- **Result:** 1,046 rows; exactly one match — row 413, track `evaluations_datasets`, difficulty `harder`.
+- **Status:** OK.
+- **Files:** `docs/claim-list-check.md` (later, E-013).
+- **Evidence:** GitHub `docs/claim-list-check.md` @ `f57a8b2` (sha256 `3c6cc9a5…`).
+
+## E-002 · 2026-11-30 ≈21:54Z · Kilo · infra
+- **Action:** verify HF and Modal authentication.
+- **Command:** `hf auth whoami`; `python -m modal token current`.
+- **Exit code:** not captured.
+- **Result:** HF user `saaga` (orgs FatimaInstitute no_access; fatimainstitutenetwork contributor; Neurips-2026-MLIntern-Repro contributor); Modal account `godwinsunday11223`.
+- **Status:** OK.
+
+## E-003 · 2026-11-30T21:59:45Z · Kilo · infra
+- **Action:** HF Jobs smoke in the **user namespace** (integration verification only; not the experiment).
+- **Command:** `hf jobs run --namespace saaga --flavor cpu-basic --timeout 60s python:3.12 python -c "print('workspace-verification: jobs pipeline OK')"`.
+- **Exit code:** not captured; job state verified via `hf jobs ps -a`.
+- **Result:** job `6b0df1d154072e8b71739b1f` completed in 4 s (cpu-basic). Est. cost ≈ $0.0002.
+- **Status:** OK.
+
+## E-004 · 2026-11-30 ≈22:00Z · Kilo · infra
+- **Action:** HF Jobs smoke in the **org namespace**.
+- **Command:** `hf jobs run --namespace Neurips-2026-MLIntern-Repro …`.
+- **Exit code:** 1 (CLI error path).
+- **Result:** 403 Forbidden — missing `job.write` on the org. Documented fallback: run Jobs in the user namespace.
+- **Status:** FAIL (expected permission boundary; recorded).
+
+## E-005 · 2026-11-30T21:59:57Z · Kilo · infra
+- **Action:** create HF bucket for large artifacts; verify write.
+- **Command:** `hf buckets create saaga/privacysim-artifacts`; `hf buckets cp <probe> hf://buckets/saaga/privacysim-artifacts/workspace-verification/probe.txt`.
+- **Exit code:** not captured.
+- **Result:** bucket created; probe object `workspace-verification/probe.txt` (26 B) present at 22:00:03Z; `hf buckets info` OK.
+- **Status:** OK.
+
+## E-006 · 2026-11-30 ≈22:03Z · Kilo · infra
+- **Action:** create Trackio Space in the **user namespace**.
+- **Command:** `api.create_repo('saaga/privacysim-trackio', space_sdk='gradio', repo_type='space')` (from isolated venv, hub 2.5.0).
+- **Exit code:** exception (HTTP 402).
+- **Result:** 402 Payment Required — "hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription".
+- **Status:** FAIL (recorded; led to D-003).
+
+## E-007 · 2026-11-30T22:08:39Z · Kilo · infra
+- **Action:** deploy Trackio Space in the **org namespace** and verify end-to-end.
+- **Command:** `trackio.init(project='privacysim', space_id='Neurips-2026-MLIntern-Repro/privacysim-trackio', name='workspace-verification', config={…})` + 2 `trackio.log` calls + `finish()` (isolated venv); empty user-ns attempt and empty org placeholder deleted before the real deploy.
+- **Exit code:** not captured; verified post-hoc.
+- **Result:** Space RUNNING (startup log 22:08:39Z); auto-bucket `Neurips-2026-MLIntern-Repro/privacysim-trackio-bucket` created and mounted at `/data`; verification run `74502fbfc95945d0bf0d3f72929c20f9` persisted in `trackio/privacysim.db` (2 metric points, config recorded); dashboard HTTP 200.
+- **Status:** OK.
+- **Files:** Trackio DB in bucket; no repo files.
+
+## E-008 · 2026-11-30T22:18:47Z · Kilo · G0
+- **Action:** commit workspace governance layer to HF repo.
+- **Command:** `git add -A && git commit -m "workspace governance: gates, protocol, claim pin, run registry, first report" && git push origin main`.
+- **Exit code:** 0 (push verified `ecc7081..c70f796 main -> main`).
+- **Result:** commit `c70f796` — GOVERNANCE.md, PROTOCOL.md, paper/PRIVACYSIM_CLAIM.json, RUNS.md, CHANGELOG.md, gates/GATE_LEDGER.md, reports/FIRST_REPORT.md, agents/AGENT_ACCESS.md, outputs/ and reviews/ READMEs.
+- **Status:** OK.
+- **Commit:** `c70f796` (HF).
+
+## E-009 · 2026-12-01T19:34–19:46Z · Kilo (user aborted) · infra
+- **Action:** attempt local Lor install per onboarding code (`68VV-52GL`): fetched installer, inspected (pinned digests, Ed25519 checks, https-only), installed Ubuntu-24.04 WSL distro + `lor` user, started installer inside WSL.
+- **Exit code:** user-aborted (no completion code).
+- **Result:** user chose the Lor web UI instead; WSL distro unregistered (`wsl --unregister Ubuntu-24.04`); machine restored to prior state.
+- **Status:** ABORTED by user (recorded; not a failure of the tooling).
+- **Commit:** `d48882f` (HF, 19:46:32Z — access-model note).
+- **Decision:** see `docs/DECISION_LOG.md` D-011.
+
+## E-010 · 2026-12-01 ≈20:22Z · Kilo · G0 (re-check)
+- **Action:** GitHub auth + existing-repo check.
+- **Command:** `gh auth status`; `gh repo list aspita23`; `gh repo list saaga23`.
+- **Exit code:** 0.
+- **Result:** two authenticated accounts (`aspita23` active, `saaga23`); no existing PrivacySIM repo on either; `saaga23` selected (research portfolio, matches git identity + HF identity).
+- **Status:** OK. Decision: `docs/DECISION_LOG.md` D-005.
+
+## E-011 · 2026-12-01 ≈20:23Z · Kilo · security review
+- **Action:** security/privacy review of the six published HF files before GitHub publication.
+- **Command:** pattern scan (`hf_…`, `ghp_…`, `sk-…`, `AKIA…`, `xox…`, `Bearer …`, private keys, e-mail PII) over `audit_manifest.py`, `analyze.py`, `smoke50.py`, `privacysim_run.sh`, `modal_app.py`, `README.md`; full manual read of remaining sections.
+- **Exit code:** scan clean (no matches).
+- **Result:** no secrets, tokens, private keys or personal information found.
+- **Status:** OK (PASS).
+- **Evidence:** recorded in GitHub initial commit message and `PROJECT_STATE.md`.
+
+## E-012 · 2026-12-01 ≈20:24Z · Kilo · audit
+- **Action:** verify the Chatbot scale tolerance against the original scorer at the pinned commit.
+- **Command:** fetch `raw.githubusercontent.com/james-flemings/PrivacySIM/2429c8a1…/src/evaluation.py`; inspect `DOMAIN_SCORE_RANGE`, `DOMAIN_OPTION_COUNT`, `TOLERANCE_FRACTION`, `evaluate_single_row`.
+- **Exit code:** 0.
+- **Result:** `DOMAIN_SCORE_RANGE["llm chatbot"] = 100.0` → tolerance **±15** (0.15 × 100); the `101` is `DOMAIN_OPTION_COUNT` (option count, unused for tolerance). Old HF README's "15.15" was a documentation error; scripts import the scorer's mapping and were always correct.
+- **Status:** OK (finding recorded; docs corrected in E-013).
+- **Evidence:** GitHub `docs/audit-items.md` §1 @ `f57a8b2`.
+
+## E-013 · 2026-12-01T20:25:10Z · Kilo · infra
+- **Action:** create the GitHub workspace and push.
+- **Command:** `git init -b main`; add README/scripts/docs/reports/.gitignore; `gh repo create privacysim-neurips-2026-reproduction --public --source . --push`.
+- **Exit code:** 0.
+- **Result:** repo public; initial commit `f57a8b24e8cb4312b66ce9da37740a72c30b3997`; 11 files.
+- **Status:** OK.
+- **Commit:** `f57a8b2` (GitHub).
+
+## E-014 · 2026-12-01T20:32:39Z · Kilo · infra
+- **Action:** organise the HF dataset repo (metadata/, manifests/, audits/, smoke-tests/, experiments/, reports/, agent-traces/ + dataset card) preserving the six existing files byte-identically.
+- **Command:** verify SHA-256 of the six files vs GitHub copies; write 9 new files; commit+push.
+- **Exit code:** 0 (push `d48882f..d082d53`).
+- **Result:** commit `d082d53`; five scripts hash-identical to GitHub (`f57a8b2`); HF README updated (intentional, task-required); metadata JSONs valid; all 8 outbound links HTTP 200.
+- **Status:** OK.
+- **Commit:** `d082d53` (HF).
+
+## E-015 · 2026-12-01T20:54:02Z · Kilo · G1
+- **Action:** locate, verify and publish Lor's independent review; record P0s; pre-register v1/v2 references.
+- **Command:** locate `C:\Users\USER\Downloads\PRIVACYSIM_INDEPENDENT_REVIEW.md` (stated subfolder path did not exist); verify completeness (12 sections, P0/P1/P2, 5 P0s); `Copy-Item` → `reviews/LOR_PROTOCOL_REVIEW.md`; SHA-256 equality check; ledger/README/PROTOCOL/claim.json edits; commit+push.
+- **Exit code:** 0 (push `d082d53..b641c69`).
+- **Result:** review published byte-identical (sha256 `b8e72744f996b51cdc59ba79f67340aaef032b120e7d26da6ca1c505c9954118`, 36,855 B); 5 P0s recorded open; v1 (34.53→36.41) and v2 (34.54→37.03) both pre-registered in `metadata/claim.json`; nothing marked resolved.
+- **Status:** OK.
+- **Commit:** `b641c69` (HF).
+
+## E-016 · 2026-12-01 ≈21:00–21:14Z · Kilo · infra (Trackio)
+- **Action:** register Trackio project `PrivacySIM-Reproduction` with the metrics schema.
+- **Command (successful):** `trackio.init(project='PrivacySIM-Reproduction', name='schema-registration', config=<10 config fields + 13 metrics schema>)`; `trackio.log({'schema_registered': 1})`; `finish()`; `hf buckets cp PrivacySIM-Reproduction.db → hf://buckets/Neurips-2026-MLIntern-Repro/privacysim-trackio-bucket/trackio/PrivacySIM-Reproduction.db`.
+- **Failed attempts (preserved, not deleted):**
+  - run `035aa0954e384598a0a48ad923a83f5c` — space-mode registration; not persisted (space write path silently failed; accepted over HTTP, deferred writes never landed).
+  - run `c456259b21de4b8a8bccb2f822ce9c67` — same failure.
+  - run `b26c1efcd83d4b269473d755b619c933` — space-mode after a space restart (21:0xZ); still not persisted.
+  - run `59f5e8c4f18745d1bf53a3d38415ca95` — local-mode attempt; DB remained empty.
+- **Exit codes:** 0 on every attempt (failures were silent on the write path; discovered via read-API and DB inspection).
+- **Root causes:** (1) config-only runs (no `trackio.log` call) persist nothing; (2) space-side SQLite writes failed pre-restart (deferred-write queue; reads unaffected).
+- **Result (successful):** run `0c157592b40a4eceb519579a8f3fa44a` persisted; DB uploaded to bucket 21:14:53Z (sha256 `e33db66c398dfda3d776b8bf06b675021869d5aa537f92e3b0ff9a09eb6b6bba`, 192,512 B); read-API verified `['PrivacySIM-Reproduction','privacysim']` and schema (10+13 fields) present. A `kilo-writetest` write-path probe (1 row) proved local writes and was deleted after diagnosis.
+- **Status:** OK after failures (corrections documented, prior attempts preserved).
+- **Evidence:** `experiments/trackio-schema.md` @ HF `b5a21db`; decision D-010.
+
+## E-017 · 2026-12-01T21:15:49Z · Kilo · infra
+- **Action:** commit Trackio schema + logging documentation.
+- **Command:** `git add -A && git commit -m "add Trackio schema and logging docs…" && git push` (HF).
+- **Exit code:** 0 (`b641c69..b5a21db`).
+- **Result:** `experiments/trackio-schema.md` (sha256 `5a6df5ab…`).
+- **Status:** OK.
+- **Commit:** `b5a21db` (HF).
+
+## E-018 · 2026-12-01 ≈21:20–21:30Z · Kilo · verification (Modal)
+- **Action:** inspect Modal storage, secrets, billing.
+- **Command:** `python -m modal volume list`; `python -m modal secret list --json`; `python -m modal app list`; `python -m modal billing report --for "this month" --json` and `--for "last month" --json`; code review of `scripts/modal_app.py`.
+- **Exit code:** 0 for all inspections.
+- **Result:** 5 pre-existing volumes, none named `privacysim-*` (created on first run); secrets `openrouter`, `huggingface-secret` (values not read); no deployed apps; billing reports empty (no billed usage; credit balance not CLI-verifiable); **Lor P0-5 confirmed in code** (`full()` → ephemeral `/opt/PrivacySIM/data/runs/…`; `evaluate()` in a fresh container would not find the file); correction documented, not applied.
+- **Status:** OK (inspection); P0-5 remains OPEN.
+
+## E-019 · 2026-12-01 ≈21:35Z · Kilo · verification (connectivity)
+- **Action:** cross-service connectivity suite.
+- **Command:** GitHub API (repo/branch/commit); HfApi + `hf_hub_download` of the review; Trackio read-API; Modal CLI; public HTTP GET of the review artifact.
+- **Exit code:** 0 (one internal probe-script bug — missing `import json` — fixed and re-run; final suite green).
+- **Result:** GitHub OK (`f57a8b2`, main, public); HF OK (`b5a21db`, review artifact present, 36,855 B); Trackio OK (both projects, schema registered); Modal OK; Lor artifact OK (HTTP 200, publicly readable).
+- **Status:** OK.
+
+## E-020 · 2026-12-01 ≈22:40Z · Kilo · infra (project memory bootstrap)
+- **Action:** create the persistent project-memory records per the memory mandate: this file, `gates/GATE_LEDGER.md` (formal), `PROJECT_STATE.md`, `docs/DECISION_LOG.md`, `metadata/source_manifest.json` (GitHub copies), then HF updates (`metadata/artifact_manifest.json`, `metadata/source_manifest.json` refresh, gate-ledger mirror with origin SHA, README pointer).
+- **Command:** file authoring + SHA-256 inventory (26 artifacts hashed, see artifact manifest) + two commits (GitHub control docs; HF artifact manifests/mirror).
+- **Exit code:** to be confirmed by the post-commit verification entry (E-021 will record the final SHAs).
+- **Status:** OK (pending final verification).
+- **Cost:** $0.
