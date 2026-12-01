@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Environments and credentials — never commit
+.env
+.env.*
+*.key
+*_token*
+.secrets/
+
+# Local caches and tool state
+.huggingface/
+hf_cache/
+.modal/
+.cache/
+.DS_Store
+
+# Datasets, model weights and other large artifacts live on the Hub, not here
+data/
+logs/
+*.csv
+*.parquet
+*.safetensors
+*.ckpt
+*.bin
