@@ -1,0 +1,71 @@
+{
+  "description": "Frozen source revisions this reproduction depends on. Verified 2026-12-01.",
+  "paper": {
+    "arxiv_id": "2605.12147",
+    "version": "v2",
+    "last_revised": "2026-11-11",
+    "versions_available": ["v1", "v2"],
+    "verification": "arxiv.org abs page shows [v1] [v2]; 'last revised 11 Nov 2026 (this version, v2)'",
+    "rule": "No earlier paper revision is quoted anywhere in this workspace."
+  },
+  "author_code": {
+    "repository": "https://github.com/james-flemings/PrivacySIM",
+    "pinned_commit": "2429c8a1b98d392cb0539ab0dbb49621112c2c74",
+    "commit_title": "Adding entire preferences",
+    "commit_date": "2026-05-07T04:40:10Z",
+    "default_branch": "main",
+    "upstream_license": "MIT",
+    "verification": "GitHub API commit lookup returned 200 with matching sha"
+  },
+  "author_dataset": {
+    "repository": "https://huggingface.co/datasets/jamesflemings/PrivacySIM",
+    "pinned_sha": "5de159f00bfac2ca2e7f4a50698ead7baf16d6bd",
+    "last_modified": "2026-11-05T00:24:33Z",
+    "config_used": "sampled",
+    "participants": 1000,
+    "license": "CC BY 4.0 with per-study source licenses (see THIRD_PARTY_LICENSES.md in the author dataset)"
+  },
+  "our_repositories": {
+    "github": {
+      "url": "https://github.com/saaga23/privacysim-neurips-2026-reproduction",
+      "initial_commit": "f57a8b24e8cb4312b66ce9da37740a72c30b3997",
+      "control_documents_commit": "see PROJECT_STATE.md (memory bootstrap, 2026-12-01)",
+      "default_branch": "main",
+      "visibility": "public",
+      "role": "canonical source code and project-control documents"
+    },
+    "huggingface": {
+      "url": "https://huggingface.co/datasets/saaga/privacysim-repro",
+      "revision_at_last_verification": "b5a21dba7e22bb74965cbeb56742f4f12b76facd",
+      "role": "research artifacts and experiment records",
+      "artifact_bucket": "hf://buckets/saaga/privacysim-artifacts",
+      "metrics": "Trackio space Neurips-2026-MLIntern-Repro/privacysim-trackio, project PrivacySIM-Reproduction"
+    }
+  },
+  "implementation_files": {
+    "description": "The five implementation scripts published at the HF repo root, byte-identical to the GitHub scripts/ copies (HF README.md is dataset-card only, no GitHub counterpart).",
+    "github_reference_commit": "f57a8b24e8cb4312b66ce9da37740a72c30b3997",
+    "sha256": {
+      "audit_manifest.py": "904d9efb820711666f18195594f7ed4a55052583694f17216e54cbbfa5fe3cd5",
+      "analyze.py": "627234265fbaa4fb71079651979a247e7f8a10da28bc4b4abc8ed6b9e86b5856",
+      "smoke50.py": "0a857c06711612520f82770e82f712dff2a6a22ea374f5eb41504bf1d860bf37",
+      "privacysim_run.sh": "8e0673d8efeeb3ad034cc2195cd25d79fc9e4d2dcd52ababf3ee9aa3e47a79c7",
+      "modal_app.py": "376bad9fc11b267c9af5480f153f23ad19eadab7d07c30e70c73da18b49e1304"
+    },
+    "implementation_status": "untested - no script in this set has ever been executed"
+  },
+  "environment_versions": {
+    "os": "Windows 10 (win32), PowerShell 5.1",
+    "python": "3.12.3",
+    "git": "2.40.0",
+    "hf_cli": "1.20.1",
+    "huggingface_hub": "0.36.2 (main env); 2.5.0 (isolated Trackio venv)",
+    "datasets": "4.8.5",
+    "transformers": "4.41.2",
+    "modal": "1.5.1",
+    "trackio": "0.45.1 (isolated venv)",
+    "note": "Experiment environments will be pinned from the authors' requirements.lock (review M-5); the versions above describe the coordination environment only."
+  },
+  "last_verified": "2026-12-01",
+  "verified_by": "Kilo (checksums, API lookups, connectivity suite E-019)"
+}
