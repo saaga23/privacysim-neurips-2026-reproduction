@@ -1,4 +1,4 @@
-"""Modal execution path for the PrivacySIM reproduction.
+﻿"""Modal execution path for the PrivacySIM reproduction.
 
 G3 pre-smoke corrections (Lor review; user-approved 2026-12-02):
 
@@ -70,7 +70,7 @@ DATASET_REVISION = "5de159f00bfac2ca2e7f4a50698ead7baf16d6bd"
 MODEL_REPO = "Qwen/Qwen3.5-27B"
 MODEL_REVISION = "81a287ca484a5e71148f5beb7f367bb5286d70f9"
 MODEL_SNAPSHOT_DIR = "/hf/models/qwen3.5-27b@81a287c"  # contains "qwen3.5" (M-4 trap)
-HARNESS_REVISION = "TO_BE_PINNED_AFTER_SYNC"  # R-4: filled from the HF sync commit
+HARNESS_REVISION = "fe9cc24f90390e1b07f102d306ee789f8fac725b"  # R-4: filled from the HF sync commit
 
 SMOKE_PARTICIPANTS_PER_STUDY = 20
 SMOKE_ARMS = ["none", "previous_experiences+privacy_attitudes"]

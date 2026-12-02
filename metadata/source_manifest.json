@@ -53,7 +53,7 @@
       "analyze.py": "059c41acb5eb590dc712ad62559b1d944ca92932aa1c6d8c0c118e7a056afaf0",
       "smoke50.py": "cea606c5d29642841c7f57bf0797d396222859e84a9667356abcad931ab534c7",
       "privacysim_run.sh": "2c58778cd837a1e7d69fd572997feda8dd1cd873681019fd605691857b18c9cb",
-      "modal_app.py": "2b3b821e95a8c2b3d00e33f5686ab010b9ab5d300910b47b83f101b83e60c93f"
+      "modal_app.py": "d3ae58662af8d8d44cb3dd84b7dcd7ef1e1a03fce8ae474ee273cadb873b7b82"
     },
     "implementation_status": "audit executed and PASSED (G2, E-022); smoke/full scripts corrected and locally verified (G3, E-023), never executed on GPU"
   },
@@ -81,5 +81,6 @@
     "A100_80GB_usd_per_hour": 2.689,
     "verified": "2026-12-02 modal.com/pricing (\\.000747/s)"
   },
-  "g3_corrections_commit": "fix/privacysim-pre-smoke @ d053f76"
+  "g3_corrections_commit": "fix/privacysim-pre-smoke @ d053f76",
+  "harness_pinned_revision": "fe9cc24f90390e1b07f102d306ee789f8fac725b"
 }
