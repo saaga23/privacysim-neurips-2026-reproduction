@@ -867,3 +867,26 @@ def arm_eval(arm: str = "none", seed: int = 42, run_id: str = "") -> None:
           str(run_dir / "paired_analysis.json"), "--repo", REPO], cwd=REPO)
     vol.commit()
     print("ARM EVAL COMPLETE:", run_id)
+
+
+# ---------------- G4 detached orchestration (survives laptop shutdown) ----------------
+
+@app.function(image=data_image, volumes=work_volumes, timeout=3600, cpu=2.0, memory=8192)
+def g4_remaining(runs: list) -> list:
+    """Server-side sequential driver for the remaining G4 runs (user-approved scope:
+    the six primary arm runs + their evaluation). Runs the given (arm, seed,
+    run_id) list via arm_run.remote, then arm_eval.remote for each completed run.
+    Slice-level resume inside arm_run handles any interrupted attempt."""
+    done = []
+    for spec in runs:
+        arm, seed, run_id = spec["arm"], spec["seed"], spec["run_id"]
+        print(f"[g4_remaining] starting {run_id} ({arm}, seed {seed})", flush=True)
+        meta = arm_run.remote(arm=arm, seed=seed, run_id=run_id)
+        done.append({"run_id": run_id, "arm": arm, "seed": seed,
+                     "wall_seconds": meta.get("wall_seconds"),
+                     "outputs_sha256": meta.get("outputs_sha256")})
+        print(f"[g4_remaining] finished {run_id}", flush=True)
+    for spec in runs:
+        arm_eval.remote(arm=spec["arm"], seed=spec["seed"], run_id=spec["run_id"])
+        print(f"[g4_remaining] evaluated {spec['run_id']}", flush=True)
+    return done
