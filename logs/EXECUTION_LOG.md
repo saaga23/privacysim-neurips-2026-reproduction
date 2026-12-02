@@ -348,3 +348,12 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Budget:** spend limit \ + usage budget \ remain active (user-set); projected total ≈ \-25 <= \. The detached run cannot increase limits.
 - **Cost:** unchanged at the E-034 checkpoint level (~\.5) plus the aborted run-5 slice (~\.2-0.4) plus the seed-44 runs as they complete.
 - **Status:** G4 continuation EXECUTING SERVER-SIDE; final analysis + verdict after both runs complete (requires the laptop back for the local analysis step - the raw analysis needs the outputs pulled from the volume, or a future session).
+
+---
+
+## E-036 · 2026-12-02T21:39Z → 21:50Z · Kilo · G4 backup of all checkpoints/logs/intermediates to a PRIVATE bucket
+- **Action:** at the user's request, all run artifacts were backed up so nothing can be lost. Volume state pulled (422 MB: all 6 G4 run dirs incl. slices/outputs/progress/slice_times/run_meta, the smoke run dir, and g4-inputs) and synced to a NEW PRIVATE bucket \saaga/privacysim-private\ (created 21:38, free tier).
+- **Privacy:** raw outputs (participant data, personas, model reasoning) are NOT publishable to the public artifact bucket; the private bucket returns **401 for anonymous metadata and 404 for anonymous file reads** (verified). The public bucket \saaga/privacysim-artifacts\ remains aggregates-only.
+- **Coverage:** runs 1-5 COMPLETE artifacts backed up (incl. outputs.csv per run: none-s42 31.6 MB, euau-s42 33.0 MB, none-s43 31.5 MB, euau-s43 41.2 MB, none-s44 26.8 MB); run 6 (euau-s44) slice 1 backed up mid-flight - **a final re-sync happens after the detached run completes** (noted for the post-run session).
+- **Note:** the detached orchestrator had already completed run 5 (none-s44 outputs.csv + run_meta on the volume) before the backup; run 6 was in progress (slice 1).
+- **Status:** backup PASS; monitoring window started (15 min per the user's request).
