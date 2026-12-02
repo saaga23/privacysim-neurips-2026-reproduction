@@ -273,3 +273,13 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Status:** **PASS - G3 open** (pipeline operational; the scientific claim is NOT tested by a smoke).
 - **Commits:** GitHub main lineage fe4d52e -> 4d3bf4d (metric fixes); HF b6fa0b5 -> 090b3fa.
 - **Cost:** \.534 (GPU+CPU) - within ceiling.
+
+---
+
+## E-028 · 2026-12-02T13:50Z · Kilo · G4 preflight
+- **Action:** recover project state; verify revisions and safeguards; recalculate the G4 cost from G3 measurements.
+- **Verified:** GitHub HEAD 945ed1c (= stated G3 revision); HF 117a57c (= stated); workspace godwinsunday11223; G2 PASS (frozen), G3 PASS (E-027); all five experimental P0s RESOLVED with live G3 evidence (ledger); records reconciled.
+- **Cost recalculation (measured basis):** smoke decode 737.5 tok/s at batch 200 (98.8% GPU util, compute-bound); batch-256 scaling 800-950 tok/s assumed. Per-arm run (1,000 prompts, 2x500-row slices = 2 engine loads): none-arm gen ~2,530-3,220 s + loads ~460-580 s -> \.23-2.66; Eu+Au arm (mean 4,105 tok/prompt measured) gen ~4,370-5,570 s + loads -> \.60-4.27. Per seed pair \.8-6.9; three pairs \.5-20.8; + CPU evaluation ~\.2 + 1.5x margin -> **~\-32 total, within the approved \** (conservative no-scaling bound: ~\.5-21.6 -> margin ~\-33, still within \).
+- **DISCREPANCY (blocking):** the Workspace usage budget as last configured is **\** (user-set during G3); this cycle has already consumed **\.534** (billing report); remaining headroom ≈ **\.47** << projection. The current budget value cannot be verified from the CLI (dashboard-only), and this task forbids changing financial settings. Per Part 2, GPU execution is **withheld** until the user raises the Workspace usage budget to >= \ and confirms.
+- **Status:** preflight PASS except the budget headroom discrepancy -> GPU BLOCKED pending user dashboard action.
+- **Cost:** \.
