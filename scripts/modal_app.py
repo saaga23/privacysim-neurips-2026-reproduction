@@ -427,7 +427,7 @@ def _instrumented_generation(run_dir: Path, seed: int, rows: list[int]) -> dict:
     sample = prompts_full.iloc[rows].reset_index(drop=False).rename(columns={"index": "_orig_row"})
     sample["model_thoughts"] = ""
     sample["final_answer"] = ""
-    local_of = {int(v): i for i, v in zip(sample.index, sample["_orig_row"])}
+    local_of = {int(orig): int(loc) for loc, orig in zip(sample.index, sample["_orig_row"])}
 
     args_ns = SimpleNamespace(
         model=MODEL_SNAPSHOT_DIR, tensor_parallel_size=1, gpu_memory_utilization=0.88,
@@ -450,7 +450,7 @@ def _instrumented_generation(run_dir: Path, seed: int, rows: list[int]) -> dict:
                               skip_special_tokens=False)
 
     batch_size = 256  # authors' default
-    todo = [local for local, orig in local_of.items() if orig not in set(done["rows"])]
+    todo = [loc for orig, loc in local_of.items() if orig not in set(done["rows"])]
 
     sampler = _GpuSampler()
     batch_times: list[float] = []
