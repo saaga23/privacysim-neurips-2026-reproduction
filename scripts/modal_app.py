@@ -140,8 +140,16 @@ data_image = (
     )
 )
 
+# FlashInfer JIT-compiles kernels at engine init and needs nvcc + CUDA headers
+# in the container; a slim base lacks them (observed 2026-12-02: "Could not find
+# nvcc"). The authors' config mandates attention_backend=flashinfer, so the GPU
+# image is built on a CUDA 12.8 devel base.
+cuda_base = modal.Image.from_registry(
+    "nvidia/cuda:12.8.1-devel-ubuntu22.04", add_python="3.10"
+)
+
 image = (
-    modal.Image.debian_slim(python_version="3.10")
+    cuda_base
     .apt_install("git", "git-lfs")
     .run_commands(
         _clone_and_checkout(),

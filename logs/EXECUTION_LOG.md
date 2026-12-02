@@ -248,3 +248,14 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Decision (D-017):** launch approved under the user's standing G3 authorisation: prep (CPU) now, then ONE smoke run (seed 42, 1 GPU, 3,600 s max, no retries, no parallel duplicates). No full reproduction, no extra seeds.
 - **Status:** safeguards ACTIVE (user-confirmed) -> proceed.
 - **Cost so far:** \.
+
+---
+
+## E-026 · 2026-12-02T12:40Z → 13:15Z · Kilo · G3 CPU prep stage (seed 42)
+- **Action:** \modal run modal_app.py --stage prep --seed 42\ (workspace budget \ + spend limit \ user-set before launch; no unrelated workloads - app list empty).
+- **Failed pre-run attempts (all documented, all \ GPU):** (1) wrong cwd (app file path), (2) console encoding (cp1252 vs UTF-8 glyphs) - relaunched with PYTHONIOENCODING=utf-8, (3) authors' requirements.lock prose header line rejected by pip - filtered on '==' pins, (4) joint-resolution failure compressed-tensors 0.14.0.1 (transformers<5.0.0) vs pinned 5.6.2 - switched to freeze-reinstall semantics: \pip install --no-deps -r\ + explicit datasets 5.0.1/pyarrow/multiprocess/xxhash/dill + build-time import assertion, (5) local entrypoint called Function objects directly - switched to .remote(), (6) data_image lacked the harness fetch - added, (7) attempt 4's failed prep left an incomplete run dir - prep now cleans incomplete failed preps (completed runs stay immutable), (8) R-4 sha mismatch: manifest hashes had been computed on CRLF working-tree files while images fetch LF git blobs - manifest re-recorded on a blob basis (git show), harness re-pinned to manifest revision 011f5fa.
+- **Exit code:** 0. **PREP COMPLETE: run-20261202-smk42** (app ap-E5S8n1xY3tY8CfJZGtUhGB).
+- **Prep verification (from the volume):** 200 prompts = 40/study x 2 arms, seed 42, all five studies; model Qwen/Qwen3.5-27B @ 81a287ca... (11 weight files sha256-hashed, config sha f8d190c5...); dataset 5de159f0...; author code 2429c8a1...; harness revision 011f5fa... with 5 files sha256-verified; python 3.10.17 (patch-level deviation from 3.10.12, documented); primary config recorded (thinking on, 32,768/32,768); runtime snapshot path contains qwen3.5 (M-4 guard holds); prompts_2types sha256 3f278a79...; data stage 25.1 s; model snapshot 217.8 s (CPU stage).
+- **Privacy:** sampling_manifest_private.json (uuids) stays on the private volume; only sampling_summary_public.json (counts + manifest checksum) leaves it.
+- **Status:** PASS. GPU smoke launched next (one run, seed 42, A100-80GB, timeout 3,600 s).
+- **Cost:** CPU prep ≈ 4 min x (8 cores + 32 GiB) ≈ \.03.
