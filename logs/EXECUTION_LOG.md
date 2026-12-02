@@ -259,3 +259,17 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Privacy:** sampling_manifest_private.json (uuids) stays on the private volume; only sampling_summary_public.json (counts + manifest checksum) leaves it.
 - **Status:** PASS. GPU smoke launched next (one run, seed 42, A100-80GB, timeout 3,600 s).
 - **Cost:** CPU prep ≈ 4 min x (8 cores + 32 GiB) ≈ \.03.
+
+---
+
+## E-027 · 2026-12-02T12:49Z → 13:17Z · Kilo · G3 GPU smoke test (seed 42)
+- **Action:** \modal run modal_app.py --stage smoke --seed 42\ - ONE run, 1x A100-80GB, timeout 3,600 s, no retries, no parallel duplicates; safeguards: workspace budget \ + spend limit \ (user-set, D-017).
+- **Failed sub-attempts (all documented, all modest GPU cost):** (1) engine init failed - flashinfer JIT needs nvcc; slim base lacks it (RuntimeError 'Could not find nvcc', ≈\.19) -> image rebuilt on CUDA 12.8 devel base; (2) engine loaded, generation crashed - local_of dict keys/values inverted (KeyError, ≈\.21) -> fixed; image rebuild + relaunch.
+- **Successful run:** app ap-j7pkGkTSCY9V4J1w8Ze6pM. Engine init 228.6 s (incl. FlashInfer JIT). Generation wall 878.7 s (200 concurrent prompts, 1 batch). **0 truncation, 0 empty answers, 200/200 finish_reason=stop.** Completion tokens mean 3,240 (p50 3,153 / p90 5,090 / p99 6,880 / max 6,954; none-arm mean 2,375 vs Eu+Au mean 4,105). Prompt tokens mean 1,082. True decode throughput 737.5 tok/s (the logged 1,097.6 double-subtracted load - bug documented and fixed in code post-run). GPU util avg 98.8%, memory max 73,293 MiB. Scorer plumbing: 200/200 JSON-parse OK, model_missing 0, model_unmapped 0 - **no accuracy computed or published (R-6)**. Author-script probe: the authors' user_simulation.py ran end-to-end unmodified (exit 0, 'Processed 1 prompts'; the probe_meta rows_written=252 was a naive newline count - CSV embeds newlines; corrected in code and documented).
+- **Volume persistence VERIFIED live:** /logs/runs/run-20261202-smk42/ contains outputs.csv (per-row, PRIVATE), progress.json, smoke_metrics.json, author_probe/, run_meta.json, model_files_sha256.json - all committed per batch (P0-5 closed with live evidence).
+- **Trackio:** aggregates logged to PrivacySIM-Reproduction, run bf442491540143ceab610ad2f3700f2e; persistence VERIFIED via the space read-API (config: run_id, seed, GPU, status, model pin; no accuracy). Space-side write path worked post-restart.
+- **Cost (actual, Modal billing report):** successful smoke \.998; failed attempts + prep + builds \.536; **G3 total \.534 of the \ ceiling; zero out-of-pocket.**
+- **Evidence:** HF \smoke-tests/run-20261202-smk42/\ (smoke_metrics.json sha256 9c422a9b... + smoke_summary.md e4c3e6af... + checksums.txt); raw outputs stay on the private volume.
+- **Status:** **PASS - G3 open** (pipeline operational; the scientific claim is NOT tested by a smoke).
+- **Commits:** GitHub main lineage fe4d52e -> 4d3bf4d (metric fixes); HF b6fa0b5 -> 090b3fa.
+- **Cost:** \.534 (GPU+CPU) - within ceiling.
