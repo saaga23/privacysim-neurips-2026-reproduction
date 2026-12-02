@@ -1,6 +1,6 @@
 # PROJECT_STATE.md
 
-> **Snapshot of 2026-12-02T11:05Z (G3 corrections done; smoke BLOCKED on financial verification).** Maintained by Kilo. GitHub is the canonical
+> **Snapshot of 2026-12-02T13:35Z (G3 PASSED — smoke complete, pipeline validated).** Maintained by Kilo. GitHub is the canonical
 > home of project-control documents (this file, gate ledger, execution log,
 > decision log, code provenance). Hugging Face holds research artifacts.
 > A new session must be able to resume from this file plus
@@ -26,8 +26,8 @@
 
 ## Current phase and gate
 
-- **Phase:** G3 EXECUTION — all pre-smoke corrections implemented and locally verified (branch `fix/privacysim-pre-smoke` @ `d053f76`); **the GPU smoke test is BLOCKED on financial-safeguard verification**.
-- **Current gate:** `G3 SMOKE_TEST` — **BLOCKED**: Modal promotional-credit balance and overage protection could not be verified from any available interface (CLI billing report = costs only; SDK exposes no credit endpoint; dashboard requires a login session we do not hold and credentials must not be requested). Pricing IS verified: A100-80GB $0.000747/s ≈ $2.69/h (modal.com/pricing, 2026-12-02). Per the task's hard-stop rule the GPU launch must not proceed until the user verifies credits ≥ ceiling (with 1.5× margin) and rules out cash overage. G2 MANIFEST_AUDIT remains **PASS** (2026-12-01, E-022) with frozen evidence.
+- **Phase:** G3 COMPLETE — the bounded GPU smoke test ran successfully inside the approved ceiling; pipeline validated end-to-end. **G4 COST_APPROVAL is next and requires a separate user decision** on the measured numbers.
+- **Current gate:** `G4 COST_APPROVAL` — **BLOCKED** pending user approval. Measured projection (R-7): ≈ **$22–27** for the 3-seed full experiment (1.5× margin ≈ $33–40) at the verified $2.689/h rate. G3 SMOKE_TEST **PASS** (2026-12-02, E-027). G2 remains **PASS** with frozen evidence.
 
 ## Completed
 
@@ -46,9 +46,8 @@
 
 | Blocker | Why | Evidence | Unblock |
 |---------|-----|----------|---------|
-| **G3 SMOKE_TEST (GPU)** | Modal credit balance + overage protection unverifiable; zero out-of-pocket exposure cannot be guaranteed | E-024 (CLI report empty of credits; SDK has no credit endpoint; dashboard login-gated) | User verifies credits ≥ $5-equivalent headroom and either confirms a spend limit/budget or accepts exposure; then `modal run scripts/modal_app.py --stage prep --seed 42` followed by `--stage smoke --seed 42` |
-| G4 COST_APPROVAL | ceilings must be re-derived from the measured thinking-on smoke (R-7); pre-smoke estimate only (E-024) | review §9 item 11 | after G3 runs |
-| G5 FULL_EXPERIMENT | needs G4 approval; orchestration implemented (P0-4) | gate ledger | separate approval |
+| **G4 COST_APPROVAL** | the measured projection (≈ $22–27 for 3 seeded runs; margin ≈ $33–40) needs a separate user decision; the G3 approval covered only the ≤$5 smoke | measured numbers in HF `smoke-tests/run-20261202-smk42/smoke_summary.md`; actual G3 spend $1.534 of $5 | user approves (or resize: fewer seeds / different slices) |
+| G5 FULL_EXPERIMENT | needs G4 approval; orchestration implemented and smoke-validated (P0-4/P0-5 closed with live evidence) | gate ledger | after G4 |
 | G6 / G7 | need a completed run + verdict | — | — |
 
 ## Open findings
@@ -77,18 +76,17 @@ Full findings with evidence: `reviews/LOR_PROTOCOL_REVIEW.md` (HF) and `docs/aud
 
 ## Next exact action
 
-1. **USER:** verify the Modal account's promotional-credit balance (dashboard → settings/billing) and either confirm a spend limit/budget exists or accept the bounded exposure (worst case at the 3,600 s smoke timeout ≈ $2.69 GPU + ≈ $0.64 CPU/memory ≈ **$3.33 ≤ $5 ceiling**; 1.5× margin applied in estimates). Report the verified numbers to Kilo.
-2. **Kilo (after user confirmation):** `modal run scripts/modal_app.py --stage prep --seed 42` (CPU: provenance, dataset, prompts, stratified 200-prompt sample, model snapshot + weight hashes), then `--stage smoke --seed 42` (GPU, timeout 3,600 s). Evidence per §26; Trackio aggregates logged locally post-run via the verified path.
-3. Cost projection for G4 re-derived from measured smoke numbers (R-7); separate approval before any full run.
+1. **USER decision — G4 COST_APPROVAL:** the measured full-experiment projection is ≈ **$22–27** (3 seeded runs × 2,000 thinking-enabled prompts at 737.5 tok/s measured decode; 1.5× margin ≈ $33–40). Approve, resize (e.g. 2 seeds first), or stop. No full run happens without this approval.
+2. **Kilo (after G4 approval):** raise the workspace budget to the approved figure (user dashboard action), run seeds 42/43/44 via `modal run modal_app.py --stage prep --seed S` + `--stage full --seed S` per seed, then `--stage evaluate` per run; Trackio logging per run; verdict per the pre-registered rules.
+3. Independent validation (Lor/ML Intern) after the runs; then publication gate.
 
 ## Actions requiring user approval
 
-- **G3 GPU launch is BLOCKED pending user-side financial verification** (credits + overage rule-out) — no amount of further code work substitutes for it.
-- G4/G5 remain unapproved; the full run must not be launched under this approval.
-- Lor §9 item 12 (author-query GitHub issue) — optional, needs user go-ahead.
+- **G4/G5 remain unapproved** — the measured ≈$22–27 (margin ≈$33–40) projection needs an explicit decision; the G3 approval covered only the ≤$5 smoke.
+- Raising the Workspace usage budget above $5 for G4 runs is a user dashboard action.
 
 ## Recovery notes
 
-- Resume procedure: read PROJECT_STATE → GATE_LEDGER → EXECUTION_LOG tail → DECISION_LOG → source_manifest; verify actual revisions (they may have moved); resume only from "Next exact action".
-- Failed attempts are preserved: E-016 (Trackio), E-022 runs A/B, E-024 cost-verification attempts (documented, not resolved).
-- The smoke design (200 prompts, thinking config, slice resume, author-probe) is ready in `scripts/modal_app.py`; the only missing piece is the financial green light. G2 evidence stays frozen; G5 orchestration is implemented but never executed.
+- Resume procedure: read PROJECT_STATE → GATE_LEDGER → EXECUTION_LOG tail → DECISION_LOG → source_manifest; verify actual revisions; resume only from "Next exact action".
+- Failed attempts preserved: E-016 (Trackio), E-022 runs A/B, E-024 (cost verification), E-025 (financial gate), E-026/E-027 sub-attempts (cwd, encoding, lock header, resolver conflict, .remote() calls, data_image harness fetch, incomplete-prep cleanup, blob-hash manifest, flashinfer nvcc, local_of inversion) — each with cause and fix; none hidden.
+- The workspace retains: budget $5 + spend limit $0 (raise for G4 is a user action); volumes `privacysim-work` (run artifacts incl. the 54 GB model snapshot) and `privacysim-hf-cache`; the smoke's per-row outputs stay private on the volume.
