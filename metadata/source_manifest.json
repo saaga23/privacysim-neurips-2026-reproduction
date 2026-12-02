@@ -49,13 +49,14 @@
     "description": "The five implementation scripts published at the HF repo root, byte-identical to the GitHub scripts/ copies (HF README.md is dataset-card only, no GitHub counterpart).",
     "github_reference_commit": "f57a8b24e8cb4312b66ce9da37740a72c30b3997",
     "sha256": {
-      "audit_manifest.py": "78e30155654acb725b5248607c2e0c0dbc60a6be6f4cc3356c852d0d46188b7e",
-      "analyze.py": "059c41acb5eb590dc712ad62559b1d944ca92932aa1c6d8c0c118e7a056afaf0",
+      "audit_manifest.py": "f4a4b05417ce7f8b946a9b7490fd4f6fdc8ce75fcb093b1eeab65e76aa0df411",
+      "analyze.py": "cd3f6cc3962fa22dc7726a44dcef706f72260f1765bae40ccd1edf2c2a97dc6a",
       "smoke50.py": "cea606c5d29642841c7f57bf0797d396222859e84a9667356abcad931ab534c7",
-      "privacysim_run.sh": "2c58778cd837a1e7d69fd572997feda8dd1cd873681019fd605691857b18c9cb",
-      "modal_app.py": "d3ae58662af8d8d44cb3dd84b7dcd7ef1e1a03fce8ae474ee273cadb873b7b82"
+      "privacysim_run.sh": "069469f3c4d0714fa25460f0daeb9e3fb6f795730547f723e5a768d437d1e184",
+      "modal_app.py": "603c2312cb95662efb5eafbb73e4599e0e0520d89a0b52d039e9e24f9d9f94a9"
     },
-    "implementation_status": "audit executed and PASSED (G2, E-022); smoke/full scripts corrected and locally verified (G3, E-023), never executed on GPU"
+    "implementation_status": "audit executed and PASSED (G2, E-022); smoke/full scripts corrected and locally verified (G3, E-023), never executed on GPU",
+    "hash_basis": "sha256 of the git blob content (LF), which is what the Hub serves and images fetch"
   },
   "environment_versions": {
     "os": "Windows 10 (win32), PowerShell 5.1",
