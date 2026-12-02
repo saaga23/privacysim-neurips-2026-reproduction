@@ -313,3 +313,12 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Resume:** relaunch with the SAME run ID - slice 1 skipped (verified checkpoint), slice 2 reruns from scratch (its incomplete file is same-run recovery, overwritten by the authors' initial checkpoint; documented).
 - **Cost so far (attempt 1):** ≈ \.5-3.5 GPU (billing report at the next seed-pair checkpoint).
 - **Status:** IN PROGRESS (attempt 2 running).
+
+---
+
+## E-032 · 2026-12-02T18:05Z · Kilo · G4 checkpoint after seed pair 42
+- **Runs complete:** run-20261202-full-none-s42 (wall 4,539.7 s, \.28) and run-20261202-full-euau-s42 (attempt 1 timeout + successful resume; app ap-SyWLiQ27VjbHy2sARHhVGN \.90; no data loss - both slices complete).
+- **Billing checkpoint:** cycle total **\.7317**; remaining vs \ = **\.27**; projected remaining (2 seed pairs + evals) ≈ \.8-14 -> projected total ≈ **\.5-22.7 <= \** ✓ proceed.
+- **Optional-stopping rule respected:** no accuracy/gain computed or inspected; only cost and operational health checked.
+- **Status:** proceed to seed 43.
+- **Cost:** \.7317 cumulative.
