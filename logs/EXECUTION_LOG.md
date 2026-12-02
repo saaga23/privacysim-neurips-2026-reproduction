@@ -208,3 +208,29 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Result:** GitHub branch \ix/privacysim-pre-audit\ @ \70d0dc\; GitHub \main\ merge \cdf567c\; HF sync commits \ 05e178\ → \3e6c827\ (HF HEAD \3e6c827\; content identical to local evidence modulo CRLF normalisation, verified). \checksums.txt\ added to \outputs/manifest/E-022-manifest-audit/\; artifact-manifest hashes ART-017…ART-020 re-frozen against the published Hub bytes.
 - **Exit code:** 0 (all verifications green).
 - **Status:** OK. G2 evidence chain complete.
+
+---
+
+## E-023 · 2026-12-02T10:50Z → 11:10Z · Kilo · G3 corrections (user-approved)
+- **Action:** implement all pre-smoke corrections (Lor review §9 items 5-11) on branch \ix/privacysim-pre-smoke\.
+- **Changes:** \scripts/modal_app.py\ rewritten (P0-1 thinking config as PRIMARY_FLAGS/ENGINE_KWARGS; M-4 model pin \Qwen/Qwen3.5-27B@81a287ca484a5e71148f5beb7f367bb5286d70f9\ + snapshot path containing qwen3.5; M-5 python 3.10 + authors' requirements.lock + cu128 torch + datasets; P0-5 single-mount /logs volume, /logs/runs/<run_id>/ outputs, authors' per-batch checkpoint + progress.json + vol.commit per batch, volume-backed evaluate, slice-level resume for full; P0-4 seeds 42/43/44 unique run IDs; R-4 harness pinned-revision fetch + sha256 verification against the image's manifest copy; CPU prep stage: provenance + dataset + prompts + stratified 200-prompt sample + model snapshot + weight hashing); \scripts/smoke50.py\ redesigned (R-5/R-6: 100-200 prompts, full-run flags, finish reasons + token counts + p50/p90/p99/max + GPU sampler, scorer plumbing without accuracy, verified pricing constant); \scripts/privacysim_run.sh\ full/smoke stages aligned to the thinking config with run-dir volume outputs; \docs/methodology.md\ + PROTOCOL.md verdict rules pre-registered (P0-2/P0-3).
+- **Verification:** \	ests/g3_local_verify.py\ - **39/39 PASS** (py_compile x4, heredoc compile x3, P0-1 flag assertions x11 incl. no-leftover checks, stratified-sample unit tests x6 incl. determinism and seed sensitivity, engine-kwargs mirror vs authors' build_llm source x9, pins, smoke50 flags, pricing constant).
+- **Exit code:** 0 (all suites).
+- **Model resolution:** \Qwen/Qwen3.5-27B\ @ \81a287ca484a5e71148f5beb7f367bb5286d70f9\ (Hub API, 11 safetensors shards, last modified 2026-11-20) - matches the review's model-card head.
+- **Status:** COMPLETE (implementation + local verification; GPU execution blocked, see E-024).
+- **Commits:** branch \ix/privacysim-pre-smoke\ @ \d053f76\.
+- **Cost:** \ (no GPU).
+
+## E-024 · 2026-12-02T10:53Z → 11:05Z · Kilo · G3 cost gate (BLOCKED)
+- **Action:** verify Modal promotional credits, overage protection and A100-80GB pricing before GPU allocation (task Part 5 section 14).
+- **Attempts (all documented):**
+  1. modal.com/pricing fetched - **A100-80GB \.000747/s = \.689/h VERIFIED**; volumes \.09/GiB/mo with 1 TiB free; Starter includes \/mo compute; environment-level budgets NOT included on Starter.
+  2. \python -m modal billing report\ (this month + last month) - zero rows (no billed usage; no credit information).
+  3. SDK introspection (\WorkspaceBillingManager\) - only \eport(start, end)\ exists; **no credit/balance RPC**.
+  4. Dashboard via browser - \modal.com/settings/billing\ redirects to login; no authenticated session; credentials must not be requested.
+- **Exit codes:** 0 for successful fetches/introspections; dashboard attempt does not authenticate (login redirect).
+- **Result:** **pricing VERIFIED; credits and overage protection NOT verifiable** from any available interface. Per the task's hard-stop rule (\\"cash overage cannot be ruled out -> STOP BEFORE GPU ALLOCATION\\"), the GPU smoke launch is withheld.
+- **Preserved estimate (200-prompt smoke, thinking config, verified pricing):** engine loads 2 x 2-5 min + decode 400k-1.6M completion tokens at an ASSUMED 1-3k tok/s (unmeasured) -> GPU wall ~12-40 min -> ~\.54-\.79; x1.5 margin ~\.81-\.69; worst case bounded by the 3,600 s timeout: GPU \.69 + CPU/mem ~\.64 = **~\.33 <= \ ceiling** (provided credits cover it - the unverified piece). CPU prep stage ~15-25 min ≈ \.09-\.16; volume <10 GiB free; image build assumed free (flagged assumption, to be checked in the billing report after any build).
+- **Full-run pre-smoke estimate (NOT measured; R-7 requires the smoke):** 6 runs x 1,000 prompts (3 seeds x 2 arms) = 6,000 prompts; generation 6M-48M completion tokens -> ~\-\ total incl. loads + 10-20% retry overhead, 1.5x margin \.5-\. Wide because thinking lengths are unmeasured.
+- **Status:** **BLOCKED (financial safeguard unverifiable)** - G3 verdict BLOCKED; no GPU launched.
+- **Cost:** \ (no GPU, no builds).
