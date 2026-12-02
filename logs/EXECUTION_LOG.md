@@ -322,3 +322,10 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Optional-stopping rule respected:** no accuracy/gain computed or inspected; only cost and operational health checked.
 - **Status:** proceed to seed 43.
 - **Cost:** \.7317 cumulative.
+
+---
+
+## E-033 · 2026-12-02T18:12Z → 19:40Z · Kilo · G4 Run 3/6 (none, seed 43)
+- **Command:** \modal run modal_app.py --stage arm_run --arm none --seed 43 --run-id run-20261202-full-none-s43\
+- **Result:** **ARM RUN COMPLETE**, wall **3,762.0 s** (2 slices; per-batch walls 850.3 s / 879.3 s); outputs merged and committed on the volume; app ap-d2T3U1ZnbHisPfBUdpCzmP.
+- **Exit code:** 0. **Status:** PASS (run 3/6). No accuracy inspected.
