@@ -698,7 +698,7 @@ def evaluate(run_id: str) -> None:
 
 
 @app.local_entrypoint()
-def main(stage: str = "prep", seed: int = 42, run_id: str = "") -> None:
+def main(stage: str = "prep", seed: int = 42, run_id: str = "", arm: str = "") -> None:
     if stage == "prep":
         rid = prep.remote(seed=seed, run_id=run_id)
         print("RUN_ID:", rid)
@@ -710,5 +710,157 @@ def main(stage: str = "prep", seed: int = 42, run_id: str = "") -> None:
         print("RUN_ID:", rid)
     elif stage == "evaluate":
         evaluate.remote(run_id=run_id)
+    elif stage == "prep_arms":
+        prep_arms.remote()
+    elif stage == "arm_run":
+        rid = arm_run.remote(arm=arm, seed=seed, run_id=run_id)
+        print("RUN_ID:", rid)
+    elif stage == "arm_eval":
+        arm_eval.remote(arm=arm, seed=seed, run_id=run_id)
     else:
-        raise SystemExit("stage must be prep|smoke|full|evaluate")
+        raise SystemExit("stage must be prep|smoke|full|evaluate|prep_arms|arm_run|arm_eval")
+
+
+# ---------------- G4: per-arm runs (approved three-seed experiment) ----------------
+
+G4_ARMS = ["none", "previous_experiences+privacy_attitudes"]
+G4_SEEDS = [42, 43, 44]
+G4_SLICE_ROWS = 500  # 2 slices per arm run -> 2 engine loads; resume granularity = 1 slice
+
+ARM_RUN_TIMEOUT = 5400  # worst slice: ~2,900 s generation + ~580 s loads + slack
+
+
+@app.function(image=data_image, volumes=work_volumes, timeout=3600, cpu=8.0, memory=32768)
+def prep_arms() -> str:
+    """G4 CPU prep: split the verified two-arm CSV into per-arm input CSVs
+    (1,000 participants x 1 arm each; identical participants and ground truth
+    across arms by construction of the paired manifest). Hashes recorded."""
+    base = Path(LOGS) / "runs" / "g4-inputs"
+    base.mkdir(parents=True, exist_ok=True)
+    src = base / "prompts_2types.csv"
+    if not src.exists():
+        # re-derive from the pinned dataset (same code path as prep)
+        _stage_data()
+        src = Path(REPO) / "data" / "prompts_2types.csv"
+    import pandas as pd
+    df = pd.read_csv(src)
+    assert len(df) == 2000, len(df)
+    none_df = df[df.prompt_type == "none"].sort_values("uuid").reset_index(drop=True)
+    euau_df = df[df.prompt_type == "previous_experiences+privacy_attitudes"].sort_values("uuid").reset_index(drop=True)
+    assert len(none_df) == 1000 and len(euau_df) == 1000
+    assert (none_df["uuid"].values == euau_df["uuid"].values).all(), "arms must be participant-paired"
+    assert (none_df["responses"].astype(str).values == euau_df["responses"].astype(str).values).all()
+    none_df.to_csv(base / "none.csv", index=False)
+    euau_df.to_csv(base / "euau.csv", index=False)
+    (base / "arm_input_sha256.json").write_text(json.dumps({
+        "none.csv": _sha256(base / "none.csv"),
+        "euau.csv": _sha256(base / "euau.csv"),
+        "prompts_2types.csv": _sha256(src),
+        "note": "identical participant order and ground truth across arms (paired manifest)",
+    }, indent=1), encoding="utf-8")
+    vol.commit()
+    print("PREP_ARMS COMPLETE")
+    return "g4-inputs"
+
+
+def _arm_csv(arm: str) -> str:
+    if arm == "none":
+        return "none.csv"
+    if arm == "previous_experiences+privacy_attitudes":
+        return "euau.csv"
+    raise SystemExit(f"unknown arm: {arm}")
+
+
+@app.function(image=image, volumes=all_volumes, gpu="A100-80GB", timeout=ARM_RUN_TIMEOUT)
+def arm_run(arm: str = "none", seed: int = 42, run_id: str = "") -> dict:
+    """G4 arm run: 1,000 prompts of ONE arm under the authors' thinking config.
+    Slices of 500 rows; each slice is a separate author-script invocation (its
+    own engine load); completed slices are skipped on rerun (resume from the
+    verified checkpoint); slices are merged into outputs.csv at the end.
+    Never overwrites a completed run."""
+    run_id = run_id or f"run-{_utcnow()[:10].replace('-', '')}-full-{'none' if arm == 'none' else 'euau'}-s{seed}"
+    run_dir = Path(LOGS) / "runs" / run_id
+    if (run_dir / "outputs.csv").exists() and (run_dir / "run_meta.json").exists():
+        raise SystemExit(f"run {run_id} already complete - refusing to overwrite")
+    _verify_harness()
+    run_dir.mkdir(parents=True, exist_ok=True)
+    fname = _arm_csv(arm)
+    (Path(REPO) / "data").mkdir(parents=True, exist_ok=True)
+    (Path(REPO) / "data" / fname).write_bytes((Path(LOGS) / "runs" / "g4-inputs" / fname).read_bytes())
+
+    slices_dir = run_dir / "slices"
+    slices_dir.mkdir(exist_ok=True)
+    import pandas as pd
+    n_rows = len(pd.read_csv(Path(LOGS) / "runs" / "g4-inputs" / fname))
+    meta = {
+        "run_id": run_id, "seed": seed, "arm": arm, "stage": "arm_run",
+        "started_utc": _utcnow(),
+        "model_revision": MODEL_REVISION, "dataset_revision": DATASET_REVISION,
+        "author_code_commit": SHA, "harness_revision": HARNESS_REVISION,
+        "primary_config": {k: v for k, v in ENGINE_KWARGS.items()},
+        "slice_rows": G4_SLICE_ROWS, "input_rows": n_rows,
+        "sampling": "all 1,000 participants of the pinned paired manifest, this arm only",
+        "gpu": "A100-SXM4-80GB (TP=1, declared deviation)",
+    }
+    t0 = time.time()
+    for start in range(0, n_rows, G4_SLICE_ROWS):
+        end = min(start + G4_SLICE_ROWS, n_rows)
+        slice_path = slices_dir / f"{start:05d}-{end:05d}.csv"
+        if slice_path.exists():
+            try:
+                if len(pd.read_csv(slice_path)) == end - start:
+                    print("slice complete, skipping:", slice_path.name)
+                    continue
+            except Exception:
+                pass
+            print("incomplete slice found - rerunning from scratch:", slice_path.name)
+        t_s = time.time()
+        _run([
+            "python", "src/user_simulation.py",
+            "--model", MODEL_SNAPSHOT_DIR,
+            "--input-csv", f"data/{fname}",
+            "--output-csv", str(slice_path),
+            "--start-row", str(start), "--limit", str(end - start),
+            *PRIMARY_FLAGS,
+            "--seed", str(seed),
+        ], env={"FLASHINFER_JIT_CACHE_DIR": f"{CACHE}/flashinfer-jit",
+                "TORCHINDUCTOR_CACHE_DIR": f"{CACHE}/torch-inductor"},
+           cwd=REPO)
+        (run_dir / "slice_times.json").write_text(json.dumps({
+            "completed": [p.name for p in sorted(slices_dir.glob("*.csv"))],
+            "elapsed_s": round(time.time() - t0, 1),
+        }, indent=1), encoding="utf-8")
+        vol.commit()
+    parts = [pd.read_csv(p) for p in sorted(slices_dir.glob("*.csv"))]
+    merged = pd.concat(parts, ignore_index=True)
+    assert len(merged) == n_rows, (len(merged), n_rows)
+    out = run_dir / "outputs.csv"
+    merged.to_csv(out, index=False)
+    meta["finished_utc"] = _utcnow()
+    meta["wall_seconds"] = round(time.time() - t0, 1)
+    meta["outputs_sha256"] = _sha256(out)
+    (run_dir / "run_meta.json").write_text(json.dumps(meta, indent=1, default=str), encoding="utf-8")
+    (run_dir / "outputs_sha256.txt").write_text(meta["outputs_sha256"], encoding="utf-8")
+    vol.commit()
+    print("ARM RUN COMPLETE:", run_id, "wall", meta["wall_seconds"], "s")
+    return meta
+
+
+@app.function(image=data_image, volumes=work_volumes, timeout=3600, cpu=8.0, memory=32768)
+def arm_eval(arm: str = "none", seed: int = 42, run_id: str = "") -> None:
+    """Authors' scorer + our analysis on ONE completed arm run (reads volume)."""
+    run_dir = Path(LOGS) / "runs" / run_id
+    out_csv = run_dir / "outputs.csv"
+    if not out_csv.exists():
+        raise SystemExit(f"no outputs at {out_csv}")
+    (Path(REPO) / "data" / "runs" / run_id).mkdir(parents=True, exist_ok=True)
+    dst = Path(REPO) / "data" / "runs" / run_id / "outputs.csv"
+    dst.write_bytes(out_csv.read_bytes())
+    _run(["python", "src/evaluation.py", "--input-csv", f"data/runs/{run_id}/outputs.csv",
+          "--summary-csv", f"data/runs/{run_id}/evaluation_summary.csv"], cwd=REPO)
+    (run_dir / "evaluation_summary.csv").write_bytes(
+        (Path(REPO) / "data" / "runs" / run_id / "evaluation_summary.csv").read_bytes())
+    _run(["python", f"{SCRIPTS}/analyze.py", f"data/runs/{run_id}/outputs.csv",
+          str(run_dir / "paired_analysis.json"), "--repo", REPO], cwd=REPO)
+    vol.commit()
+    print("ARM EVAL COMPLETE:", run_id)
