@@ -357,3 +357,11 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Coverage:** runs 1-5 COMPLETE artifacts backed up (incl. outputs.csv per run: none-s42 31.6 MB, euau-s42 33.0 MB, none-s43 31.5 MB, euau-s43 41.2 MB, none-s44 26.8 MB); run 6 (euau-s44) slice 1 backed up mid-flight - **a final re-sync happens after the detached run completes** (noted for the post-run session).
 - **Note:** the detached orchestrator had already completed run 5 (none-s44 outputs.csv + run_meta on the volume) before the backup; run 6 was in progress (slice 1).
 - **Status:** backup PASS; monitoring window started (15 min per the user's request).
+
+---
+
+## E-037 · 2026-12-02T21:44Z → 21:59Z · Kilo · 15-minute monitoring of the detached G4 run
+- **Checks (every ~2 min, 8 checks):** app ap-522zvpdbaxHzwAVrhBop2g remained **ephemeral (detached), 2 tasks, alive** at every check; run 6 (euau-s44) slice 1 in steady generation (Eu+Au slices measured 25-36 min in seeds 42/43 - consistent); no errors, no restarts, no state changes; volume writes continuing.
+- **Backup:** private bucket verified (401/404 anonymous = raw outputs not public); runs 1-5 complete artifacts + g4-inputs + smoke dir backed up; run 6 mid-flight - final re-sync after completion.
+- **Status:** healthy; the detached orchestrator will complete slice 2, merge outputs and run the evaluations without any local machine.
+- **Next session resume point:** confirm run 6 complete (volume: /runs/run-20261202-full-euau-s44/outputs.csv + run_meta.json) -> re-sync the private bucket -> combined statistical analysis (Part 7) -> G4 verdict.
