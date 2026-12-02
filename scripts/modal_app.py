@@ -764,9 +764,9 @@ def prep_arms() -> str:
 
 
 def _arm_csv(arm: str) -> str:
-    if arm == "none":
+    if arm in ("none",):
         return "none.csv"
-    if arm == "previous_experiences+privacy_attitudes":
+    if arm in ("euau", "previous_experiences+privacy_attitudes"):
         return "euau.csv"
     raise SystemExit(f"unknown arm: {arm}")
 
