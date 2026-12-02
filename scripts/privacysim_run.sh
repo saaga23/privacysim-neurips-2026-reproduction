@@ -64,30 +64,66 @@ audit)
   ;;
 
 smoke)
-  # 50 prompts = 5 studies x 5 participants x 2 arms. Measures throughput, truncation, JSON validity.
+  # P0-1 (review M-1): the smoke uses the FULL-RUN configuration (thinking on,
+  # 32,768 tokens) - it is an operational validation, not a scientific result.
+  # R-5/R-6: 100-200 stratified prompts; report length quantiles, truncation,
+  # empty and unmapped rates; no accuracy.
   cd "$REPO_DIR"
+  RUN_ID="${RUN_ID:-run-$(date +%Y%m%d)-smk${SEED:-42}}"
   python "$SCRIPTS_DIR/smoke50.py" --repo "$REPO_DIR" \
     --input-csv "$REPO_DIR/data/prompts_2types.csv" \
-    --out-csv "$LOGS/smoke50_outputs.csv" \
-    --per-study 5 --seed 42 --max-tokens 1024 --enable-thinking false \
-    --tensor-parallel-size 1 --max-model-len 8192 --max-num-seqs 128 \
-    | tee "$LOGS/smoke50_summary.txt"
-  echo "re-read the projection above before running: full (a100-large is \$$A100_HOURLY/h)"
+    --out-csv "$LOGS/runs/$RUN_ID/smoke_outputs.csv" \
+    --per-study 20 --seed "${SEED:-42}" \
+    --enable-thinking true --reasoning-effort medium \
+    --max-tokens 32768 --max-model-len 32768 \
+    --temperature 1.0 --top-p 0.95 --top-k 20 --presence-penalty 0.0 \
+    --kv-cache-dtype fp8 --reasoning-parser qwen3 \
+    --gpu-memory-utilization 0.88 --max-num-seqs 256 --batch-size 256 \
+    --tensor-parallel-size 1 \
+    | tee "$LOGS/runs/$RUN_ID/smoke_summary.txt"
+  echo "re-read the projection above before running: full (A100-80GB is \$2.69/h verified 2026-12-02)"
   ;;
 
 full)
-  cd "$REPO_DIR" && mkdir -p data/runs/qwen3.5_27B
-  # DEVIATIONS vs the authors' configs/models.yaml: tensor_parallel_size 1 (not 8),
-  # max_tokens 1024 (not 32768), enable_thinking=false (not true/medium).
-  python src/user_simulation.py \
-    --model Qwen/Qwen3.5-27B \
-    --input-csv data/prompts_2types.csv \
-    --output-csv data/runs/qwen3.5_27B/outputs.csv \
-    --tensor-parallel-size 1 --gpu-memory-utilization 0.90 \
-    --max-model-len 8192 --max-num-seqs 128 --batch-size 64 \
-    --kv-cache-dtype fp8 --reasoning-parser qwen3 \
-    --enable-thinking false --reasoning-effort medium \
-    --temperature 1.0 --top-p 0.95 --top-k 20 --seed 42 --max-tokens 1024
+  # P0-1 (review M-1): the PRIMARY configuration is the authors' thinking config.
+  # DEVIATION vs the authors' configs/models.yaml: tensor_parallel_size 1 (not 8)
+  # on 1x A100-80GB; everything else matches configs/models.yaml qwen3.5_27B.
+  # The HF cache volume is mounted at /work/hf_cache; the work volume at $LOGS.
+  cd "$REPO_DIR" && mkdir -p "$LOGS/runs"
+  RUN_ID="${RUN_ID:-run-$(date +%Y%m%d)-full${SEED:-42}}"
+  RUN_DIR="$LOGS/runs/$RUN_ID"
+  mkdir -p "$RUN_DIR/slices"
+  # Slice-level resume (P0-4): each slice of 256 (authors' batch size) is a
+  # separate invocation; completed slices are skipped on rerun.
+  BS=256
+  N=$(($(wc -l < data/prompts_2types.csv) - 1))
+  SEED="${SEED:-42}"
+  for ((START=0; START<N; START+=BS)); do
+    END=$(( START + BS )); [ "$END" -gt "$N" ] && END=$N
+    SLICE="$RUN_DIR/slices/$(printf '%05d-%05d' "$START" "$END").csv"
+    if [ -f "$SLICE" ]; then echo "slice complete, skipping: $(basename "$SLICE")"; continue; fi
+    python src/user_simulation.py \
+      --model Qwen/Qwen3.5-27B \
+      --input-csv data/prompts_2types.csv \
+      --output-csv "$SLICE" \
+      --start-row "$START" --limit "$((END - START))" \
+      --enable-thinking true --reasoning-effort medium \
+      --max-tokens 32768 --max-model-len 32768 \
+      --temperature 1.0 --top-p 0.95 --top-k 20 \
+      --presence-penalty 0.0 --frequency-penalty 0.0 \
+      --kv-cache-dtype fp8 --reasoning-parser qwen3 \
+      --gpu-memory-utilization 0.88 --max-num-seqs 256 --batch-size 256 \
+      --tensor-parallel-size 1 --seed "$SEED"
+  done
+  python - <<'PY'
+import glob, os
+import pandas as pd
+parts = sorted(glob.glob(os.environ["RUN_DIR"] + "/slices/*.csv"))
+merged = pd.concat([pd.read_csv(p) for p in parts], ignore_index=True)
+out = os.environ["RUN_DIR"] + "/outputs.csv"
+merged.to_csv(out, index=False)
+print("merged rows:", len(merged), "->", out)
+PY
   ;;
 
 eval)
