@@ -142,11 +142,21 @@ image = (
         # the authors' requirements.lock has a prose header line pip rejects:
         # "Using Python 3.10.12 environment at: .venv-review" — keep only
         # pinned-spec lines (pip freeze format is name==version; the prose line
-        # carries no '==') (review M-5 fidelity note, recorded in the log)
+        # carries no '==') (review M-5 fidelity note, recorded in the log).
+        # Install with --no-deps: the lock is a full pip freeze of the authors'
+        # working env, and joint resolution FAILS because compressed-tensors
+        # 0.14.0.1 declares transformers<5.0.0 while the freeze pins 5.6.2
+        # (observed in build logs 2026-12-02). A freeze reinstall with --no-deps
+        # reproduces the authors' env exactly, including their inconsistent pair.
         f"grep -E '==' {REPO}/requirements.lock > /tmp/req.lock && "
-        "pip install --no-cache-dir -r /tmp/req.lock",
-        # the lock omits datasets (review M-5); pandas/tqdm come from the lock
-        "pip install --no-cache-dir datasets",
+        "pip install --no-cache-dir --no-deps -r /tmp/req.lock",
+        # the lock omits datasets (review M-5) and its resolver deps pyarrow/
+        # multiprocess/xxhash; install without deps to avoid disturbing the
+        # pinned env, then assert the imports the prep stage needs
+        "pip install --no-cache-dir --no-deps datasets==5.0.1 pyarrow==25.0.1 "
+        "multiprocess==0.70.19 xxhash==4.1.0 dill==0.4.1",
+        "python -c \"import datasets, pandas, pyarrow, vllm, flashinfer; "
+        "print('env imports OK:', datasets.__version__, pandas.__version__)\"",
         # harness scripts at the pinned revision (R-4), sha256-verified at runtime
         f"mkdir -p {SCRIPTS} && python -c \"from huggingface_hub import hf_hub_download as d; "
         f"[d('saaga/privacysim-repro', f, repo_type='dataset', revision='{HARNESS_REVISION}', "
