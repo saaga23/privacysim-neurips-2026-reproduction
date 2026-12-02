@@ -129,6 +129,15 @@ data_image = (
     .apt_install("git", "git-lfs")
     .pip_install("pandas", "datasets", "huggingface-hub==1.13.0")
     .run_commands(_clone_and_checkout())
+    .run_commands(
+        # harness scripts at the pinned revision (R-4) - both images carry them
+        # so _verify_harness works everywhere; sha256-verified at runtime
+        f"mkdir -p {SCRIPTS} && python -c \"from huggingface_hub import hf_hub_download as d; "
+        f"[d('saaga/privacysim-repro', f, repo_type='dataset', revision='{HARNESS_REVISION}', "
+        f"local_dir='{SCRIPTS}') for f in "
+        f"['audit_manifest.py','analyze.py','smoke50.py','privacysim_run.sh','modal_app.py',"
+        f"'RUNS.md','metadata/source_manifest.json']]\"",
+    )
 )
 
 image = (
