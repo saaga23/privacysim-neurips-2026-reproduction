@@ -141,8 +141,9 @@ image = (
         "torchvision==0.25.0+cu128 --index-url https://download.pytorch.org/whl/cu128",
         # the authors' requirements.lock has a prose header line pip rejects:
         # "Using Python 3.10.12 environment at: .venv-review" — keep only
-        # package-spec lines (review M-5 fidelity note, recorded in the log)
-        f"grep -E '^[A-Za-z0-9]' {REPO}/requirements.lock > /tmp/req.lock && "
+        # pinned-spec lines (pip freeze format is name==version; the prose line
+        # carries no '==') (review M-5 fidelity note, recorded in the log)
+        f"grep -E '==' {REPO}/requirements.lock > /tmp/req.lock && "
         "pip install --no-cache-dir -r /tmp/req.lock",
         # the lock omits datasets (review M-5); pandas/tqdm come from the lock
         "pip install --no-cache-dir datasets",
