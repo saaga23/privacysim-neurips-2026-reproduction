@@ -713,7 +713,10 @@ def main(stage: str = "prep", seed: int = 42, run_id: str = "", arm: str = "") -
     elif stage == "prep_arms":
         prep_arms.remote()
     elif stage == "arm_run":
-        rid = arm_run.remote(arm=arm, seed=seed, run_id=run_id)
+        # Eu+Au thinking traces are ~1.7x longer (measured in G3/run 1-2):
+        # the 2-slice run needs ~2.2-2.8h, so the euau timeout is doubled.
+        fn = arm_run.with_options(timeout=10800) if arm != "none" else arm_run
+        rid = fn.remote(arm=arm, seed=seed, run_id=run_id)
         print("RUN_ID:", rid)
     elif stage == "arm_eval":
         arm_eval.remote(arm=arm, seed=seed, run_id=run_id)
