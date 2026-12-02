@@ -280,7 +280,11 @@ def prep(seed: int = 42, run_id: str = "") -> str:
     run_id = run_id or f"run-{_utcnow()[:10].replace('-', '')}-smk{seed}"
     run_dir = Path(LOGS) / "runs" / run_id
     if run_dir.exists():
-        raise SystemExit(f"run dir {run_dir} already exists - refusing to overwrite (P0-5)")
+        if (run_dir / "run_meta.json").exists():
+            raise SystemExit(f"run dir {run_dir} already exists and is complete - refusing to overwrite (P0-5)")
+        import shutil
+        shutil.rmtree(run_dir)
+        print(f"removed incomplete run dir from a failed prep: {run_dir}")
     run_dir.mkdir(parents=True, exist_ok=True)
 
     harness = _verify_harness()
