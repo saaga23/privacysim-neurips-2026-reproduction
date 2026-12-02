@@ -720,6 +720,15 @@ def main(stage: str = "prep", seed: int = 42, run_id: str = "", arm: str = "") -
         print("RUN_ID:", rid)
     elif stage == "arm_eval":
         arm_eval.remote(arm=arm, seed=seed, run_id=run_id)
+    elif stage == "g4_remaining":
+        # remaining approved G4 runs (server-side sequencing; survives
+        # laptop shutdown when launched with --detach)
+        runs = [
+            {"arm": "none", "seed": 44, "run_id": "run-20261202-full-none-s44"},
+            {"arm": "euau", "seed": 44, "run_id": "run-20261202-full-euau-s44"},
+        ]
+        done = g4_remaining.remote(runs=runs)
+        print("G4_REMAINING_DONE:", json.dumps(done, indent=1, default=str))
     else:
         raise SystemExit("stage must be prep|smoke|full|evaluate|prep_arms|arm_run|arm_eval")
 
