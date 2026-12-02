@@ -283,3 +283,14 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **DISCREPANCY (blocking):** the Workspace usage budget as last configured is **\** (user-set during G3); this cycle has already consumed **\.534** (billing report); remaining headroom ≈ **\.47** << projection. The current budget value cannot be verified from the CLI (dashboard-only), and this task forbids changing financial settings. Per Part 2, GPU execution is **withheld** until the user raises the Workspace usage budget to >= \ and confirms.
 - **Status:** preflight PASS except the budget headroom discrepancy -> GPU BLOCKED pending user dashboard action.
 - **Cost:** \.
+
+---
+
+## E-029 · 2026-12-02T14:05Z · Kilo · G4 preflight closure (user action)
+- **Action:** resolve the E-028 budget headroom discrepancy.
+- **User dashboard action (2026-12-02):** Workspace usage budget raised **\ -> \**; Workspace spend limit **\ unchanged** (user-confirmed on the Usage & Billing page for workspace godwinsunday11223; not CLI-verifiable - no budget endpoint exists). No other billing settings touched.
+- **Effective headroom:** \ - \.534 spent ≈ **\.5** >= projection \-22 (margin \-33) -> G4 can proceed within the approved ceiling.
+- **Implementation:** branch fix/g4-arm-runs @ 71a477c - prep_arms (per-arm 1,000-row paired input CSVs from the verified two-arm manifest, hashes recorded), arm_run (2x500-row slices = 2 engine loads per run; slice-granular resume; never overwrites a completed run; flashinfer/torch JIT caches directed to the /hf volume), arm_eval (authors' scorer + our analysis per arm). Local verification tests/test_g4_arm_runs.py **17/17 PASS**.
+- **Execution plan:** sequential seed pairs (42 -> 43 -> 44), one GPU at a time; billing-report cost checkpoint after each pair; stop if cumulative + remaining projection > \.
+- **Status:** safeguards active -> G4 execution authorised to start.
+- **Cost:** \ so far in this entry.
