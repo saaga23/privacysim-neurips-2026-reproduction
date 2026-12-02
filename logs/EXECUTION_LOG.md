@@ -294,3 +294,13 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Execution plan:** sequential seed pairs (42 -> 43 -> 44), one GPU at a time; billing-report cost checkpoint after each pair; stop if cumulative + remaining projection > \.
 - **Status:** safeguards active -> G4 execution authorised to start.
 - **Cost:** \ so far in this entry.
+
+---
+
+## E-030 · 2026-12-02T14:44Z → 16:04Z · Kilo · G4 Run 1/6 (none, seed 42)
+- **Command:** \modal run modal_app.py --stage arm_run --arm none --seed 42 --run-id run-20261202-full-none-s42\
+- **Prep:** prep_arms COMPLETE (per-arm 1,000-row paired CSVs, hashes in /runs/g4-inputs/arm_input_sha256.json).
+- **Result:** **ARM RUN COMPLETE**, wall **4,539.7 s**; 2 slices x 500 rows via the authors' script (batch 256, thinking config, TP=1); per-batch walls observed 875.9 s and ~1,763 s (slice 2 slower); outputs merged -> /logs/runs/run-20261202-full-none-s42/outputs.csv (sha256 recorded on the volume in outputs_sha256.txt); run_meta.json with full provenance.
+- **Exit code:** 0. App ap-4htGr90N0P4cL7XifX9Vob.
+- **Status:** PASS (run 1/6). No accuracy inspected (optional-stopping rule).
+- **Cost:** reported at the seed-pair checkpoint.
