@@ -70,7 +70,7 @@ DATASET_REVISION = "5de159f00bfac2ca2e7f4a50698ead7baf16d6bd"
 MODEL_REPO = "Qwen/Qwen3.5-27B"
 MODEL_REVISION = "81a287ca484a5e71148f5beb7f367bb5286d70f9"
 MODEL_SNAPSHOT_DIR = "/hf/models/qwen3.5-27b@81a287c"  # contains "qwen3.5" (M-4 trap)
-HARNESS_REVISION = "fe9cc24f90390e1b07f102d306ee789f8fac725b"  # R-4: filled from the HF sync commit
+HARNESS_REVISION = "011f5fa4ec819f44babc9d456f0592a0add87e8e"  # R-4: blob-hash manifest revision
 
 SMOKE_PARTICIPANTS_PER_STUDY = 20
 SMOKE_ARMS = ["none", "previous_experiences+privacy_attitudes"]
