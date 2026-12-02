@@ -4,7 +4,10 @@
     "arxiv_id": "2605.12147",
     "version": "v2",
     "last_revised": "2026-11-11",
-    "versions_available": ["v1", "v2"],
+    "versions_available": [
+      "v1",
+      "v2"
+    ],
     "verification": "arxiv.org abs page shows [v1] [v2]; 'last revised 11 Nov 2026 (this version, v2)'",
     "rule": "No earlier paper revision is quoted anywhere in this workspace."
   },
@@ -46,13 +49,13 @@
     "description": "The five implementation scripts published at the HF repo root, byte-identical to the GitHub scripts/ copies (HF README.md is dataset-card only, no GitHub counterpart).",
     "github_reference_commit": "f57a8b24e8cb4312b66ce9da37740a72c30b3997",
     "sha256": {
-      "audit_manifest.py": "904d9efb820711666f18195594f7ed4a55052583694f17216e54cbbfa5fe3cd5",
-      "analyze.py": "627234265fbaa4fb71079651979a247e7f8a10da28bc4b4abc8ed6b9e86b5856",
-      "smoke50.py": "0a857c06711612520f82770e82f712dff2a6a22ea374f5eb41504bf1d860bf37",
-      "privacysim_run.sh": "8e0673d8efeeb3ad034cc2195cd25d79fc9e4d2dcd52ababf3ee9aa3e47a79c7",
-      "modal_app.py": "376bad9fc11b267c9af5480f153f23ad19eadab7d07c30e70c73da18b49e1304"
+      "audit_manifest.py": "78e30155654acb725b5248607c2e0c0dbc60a6be6f4cc3356c852d0d46188b7e",
+      "analyze.py": "059c41acb5eb590dc712ad62559b1d944ca92932aa1c6d8c0c118e7a056afaf0",
+      "smoke50.py": "cea606c5d29642841c7f57bf0797d396222859e84a9667356abcad931ab534c7",
+      "privacysim_run.sh": "2c58778cd837a1e7d69fd572997feda8dd1cd873681019fd605691857b18c9cb",
+      "modal_app.py": "2b3b821e95a8c2b3d00e33f5686ab010b9ab5d300910b47b83f101b83e60c93f"
     },
-    "implementation_status": "untested - no script in this set has ever been executed"
+    "implementation_status": "audit executed and PASSED (G2, E-022); smoke/full scripts corrected and locally verified (G3, E-023), never executed on GPU"
   },
   "environment_versions": {
     "os": "Windows 10 (win32), PowerShell 5.1",
@@ -66,6 +69,17 @@
     "trackio": "0.45.1 (isolated venv)",
     "note": "Experiment environments will be pinned from the authors' requirements.lock (review M-5); the versions above describe the coordination environment only."
   },
-  "last_verified": "2026-12-01",
-  "verified_by": "Kilo (checksums, API lookups, connectivity suite E-019)"
+  "last_verified": "2026-12-02",
+  "verified_by": "Kilo (checksums, API lookups, connectivity suite E-019)",
+  "model": {
+    "repository": "Qwen/Qwen3.5-27B",
+    "pinned_revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+    "resolved": "2026-12-02 via HfApi.model_info",
+    "note": "snapshot + weight-file sha256 recorded in each run dir at prep time (run_meta.json, model_files_sha256.json)"
+  },
+  "pricing": {
+    "A100_80GB_usd_per_hour": 2.689,
+    "verified": "2026-12-02 modal.com/pricing (\\.000747/s)"
+  },
+  "g3_corrections_commit": "fix/privacysim-pre-smoke @ d053f76"
 }
