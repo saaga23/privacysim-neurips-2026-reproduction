@@ -542,7 +542,7 @@ def _instrumented_generation(run_dir: Path, seed: int, rows: list[int]) -> dict:
         "batch_wall_seconds": batch_times, "batches": len(batch_times),
         "tokens_per_second_decode": round(
             sum(m["completion_tokens"] for m in metrics_rows)
-            / max(total_seconds - load_seconds, 1), 1),
+            / max(total_seconds, 1), 1),  # total_seconds already excludes load
         "completion_tokens": agg([m["completion_tokens"] for m in metrics_rows]),
         "prompt_tokens": agg([m["prompt_tokens"] for m in metrics_rows]),
         "completion_by_arm": {k: agg(v) for k, v in by_arm.items()},
@@ -611,8 +611,8 @@ def smoke(seed: int = 42, run_id: str = "") -> dict:
         *PRIMARY_FLAGS,
         "--seed", str(seed),
     ], cwd=REPO)
-    with open(probe_dir / "outputs.csv", "rb") as f:
-        probe_rows = f.read().count(b"\n") - 1
+    import pandas as pd
+    probe_rows = len(pd.read_csv(probe_dir / "outputs.csv"))  # CSV embeds newlines; count real rows
     probe = {"exit": 0, "seconds": round(time.time() - t0, 1),
              "rows_written": probe_rows,
              "output_csv_sha256": _sha256(probe_dir / "outputs.csv")}
