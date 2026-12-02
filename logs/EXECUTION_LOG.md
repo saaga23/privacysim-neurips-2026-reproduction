@@ -304,3 +304,12 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Exit code:** 0. App ap-4htGr90N0P4cL7XifX9Vob.
 - **Status:** PASS (run 1/6). No accuracy inspected (optional-stopping rule).
 - **Cost:** reported at the seed-pair checkpoint.
+
+---
+
+## E-031 · 2026-12-02T16:10Z → 17:30Z · Kilo · G4 Run 2/6 (euau, seed 42) - attempt 1 FAILED at timeout, resumed
+- **Attempt 1:** \--arm euau --run-id run-20261202-full-euau-s42\ failed after **5,400 s** (the arm_run function timeout): slice 1 (00000-00500.csv) COMPLETE and committed; slice 2 incomplete (author-script initial checkpoint only). Cause: Eu+Au thinking traces are ~1.7x longer (measured slice-1 batch wall 1,542.8 s vs none-arm 875.9 s); the 5,400 s default cannot cover the 2-slice euau run (~2.2-2.8 h). Also: the first relaunch attempt failed instantly on \unknown arm: euau\ (shorthand not accepted) - fixed.
+- **Fixes:** (a) \_arm_csv\ accepts the 'euau' shorthand; (b) euau arm runs execute with \with_options(timeout=10800)\ (none-arm runs keep 5,400 s).
+- **Resume:** relaunch with the SAME run ID - slice 1 skipped (verified checkpoint), slice 2 reruns from scratch (its incomplete file is same-run recovery, overwritten by the authors' initial checkpoint; documented).
+- **Cost so far (attempt 1):** ≈ \.5-3.5 GPU (billing report at the next seed-pair checkpoint).
+- **Status:** IN PROGRESS (attempt 2 running).
