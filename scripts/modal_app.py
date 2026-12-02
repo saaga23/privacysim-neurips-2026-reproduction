@@ -139,7 +139,11 @@ image = (
         # torch cu128 stack first so the lock's torch pins resolve against it
         "pip install --no-cache-dir torch==2.10.0+cu128 torchaudio==2.10.0+cu128 "
         "torchvision==0.25.0+cu128 --index-url https://download.pytorch.org/whl/cu128",
-        f"pip install --no-cache-dir -r {REPO}/requirements.lock",
+        # the authors' requirements.lock has a prose header line pip rejects:
+        # "Using Python 3.10.12 environment at: .venv-review" — keep only
+        # package-spec lines (review M-5 fidelity note, recorded in the log)
+        f"grep -E '^[A-Za-z0-9]' {REPO}/requirements.lock > /tmp/req.lock && "
+        "pip install --no-cache-dir -r /tmp/req.lock",
         # the lock omits datasets (review M-5); pandas/tqdm come from the lock
         "pip install --no-cache-dir datasets",
         # harness scripts at the pinned revision (R-4), sha256-verified at runtime

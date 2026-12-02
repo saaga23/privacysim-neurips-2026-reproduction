@@ -234,3 +234,17 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Full-run pre-smoke estimate (NOT measured; R-7 requires the smoke):** 6 runs x 1,000 prompts (3 seeds x 2 arms) = 6,000 prompts; generation 6M-48M completion tokens -> ~\-\ total incl. loads + 10-20% retry overhead, 1.5x margin \.5-\. Wide because thinking lengths are unmeasured.
 - **Status:** **BLOCKED (financial safeguard unverifiable)** - G3 verdict BLOCKED; no GPU launched.
 - **Cost:** \ (no GPU, no builds).
+
+---
+
+## E-025 · 2026-12-02T11:30Z · Kilo · G3 financial gate re-assessment (user-confirmed)
+- **Action:** reassess the G3 financial block after the user confirmed the hackathon Modal promotional credits in the dashboard; configure safeguards; relaunch prep.
+- **Evidence chain:**
+  1. **User dashboard confirmation (2026-12-02):** the user states the NeurIPS hackathon Modal promotional credits are visible in the Modal dashboard. Recorded as USER-CONFIRMED evidence; **not independently verified through the CLI** (no credit endpoint exists - E-024 finding stands).
+  2. **Workspace identity:** \modal profile current\ -> \godwinsunday11223\; the user's dashboard confirmation applies to this workspace (their only authenticated workspace).
+  3. **Budget documentation:** https://modal.com/docs/guide/budgets fetched - Workspace budget = monthly cap on total usage BEFORE credits; **spend limit = monthly cap on net out-of-pocket charges; when reached, Modal stops workloads that would incur additional out-of-pocket charges** (the zero-out-of-pocket mechanism). Environment budgets = Team/Enterprise only (confirmed). Both Workspace settings are configured on the Usage & Billing page (dashboard-only; no CLI/SDK/proto surface - verified).
+  4. **Safeguards configured (USER-SET, dashboard):** Workspace usage budget = **\** (current cycle); Workspace spend limit = **\**. User confirmed BOTH accepted. No unrelated active workloads exist (\modal app list\ empty before launch), so the workspace-wide settings could not disrupt anything.
+  5. **Cost recalculation with CPU and memory at requested resources:** GPU \.000747/s x 3,600 s (hard timeout) = \.689; CPU (worst 8 cores) \.0000131/core/s x 8 x 3,600 = \.377; memory (worst ~64 GiB during weight load) \.00000222/GiB/s x 64 x 3,600 = \.511; realistic memory integral much lower (~\.15). **Worst-case bound ≈ \.58 <= \ budget <= credits; spend limit \ makes out-of-pocket impossible** (Modal stops the workload at the cap). CPU prep stage worst case ≈ \.63; volume <10 GiB (free, 1 TiB allowance); image build assumed free (flagged; will verify in the billing report).
+- **Decision (D-017):** launch approved under the user's standing G3 authorisation: prep (CPU) now, then ONE smoke run (seed 42, 1 GPU, 3,600 s max, no retries, no parallel duplicates). No full reproduction, no extra seeds.
+- **Status:** safeguards ACTIVE (user-confirmed) -> proceed.
+- **Cost so far:** \.
