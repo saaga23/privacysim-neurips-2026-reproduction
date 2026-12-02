@@ -329,3 +329,11 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Command:** \modal run modal_app.py --stage arm_run --arm none --seed 43 --run-id run-20261202-full-none-s43\
 - **Result:** **ARM RUN COMPLETE**, wall **3,762.0 s** (2 slices; per-batch walls 850.3 s / 879.3 s); outputs merged and committed on the volume; app ap-d2T3U1ZnbHisPfBUdpCzmP.
 - **Exit code:** 0. **Status:** PASS (run 3/6). No accuracy inspected.
+
+---
+
+## E-034 · 2026-12-02T19:45Z → 21:41Z · Kilo · G4 Runs 3-4 + checkpoint
+- **Run 3:** \un-20261202-full-none-s43\ ARM RUN COMPLETE, wall **3,762.0 s** (per-batch 850.3/879.3 s); app ap-d2T3U1ZnbHisPfBUdpCzmP (\.72).
+- **Run 4:** \un-20261202-full-euau-s43\ ARM RUN COMPLETE, wall **6,961.5 s** (batches 2,181.9/1,508.4 s; the 10,800 s timeout was necessary and sufficient); app ap-R35ql1seCvyryq3PCWh39Y (\.04).
+- **Billing checkpoint:** cycle total **\.4882**; remaining vs \ = **\.51**; projected remaining (seed-44 pair + evals) ≈ \-8 -> projected total ≈ **\.5-24.5 <= \** ✓ proceed.
+- **Status:** runs 1-4 PASS; no accuracy inspected (optional-stopping rule).
