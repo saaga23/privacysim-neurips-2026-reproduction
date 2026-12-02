@@ -337,3 +337,14 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Run 4:** \un-20261202-full-euau-s43\ ARM RUN COMPLETE, wall **6,961.5 s** (batches 2,181.9/1,508.4 s; the 10,800 s timeout was necessary and sufficient); app ap-R35ql1seCvyryq3PCWh39Y (\.04).
 - **Billing checkpoint:** cycle total **\.4882**; remaining vs \ = **\.51**; projected remaining (seed-44 pair + evals) ≈ \-8 -> projected total ≈ **\.5-24.5 <= \** ✓ proceed.
 - **Status:** runs 1-4 PASS; no accuracy inspected (optional-stopping rule).
+
+---
+
+## E-035 · 2026-12-02T21:18Z → 22:28Z · Kilo · G4 continuation moved to a DETACHED Modal run (laptop-shutdown-safe)
+- **Context:** the user asked whether the remaining work survives a laptop shutdown. Answer for the previous setup: NO - \modal run\ apps are ephemeral and stop when the local CLI dies.
+- **Changes:** (1) added the server-side orchestrator \g4_remaining\ (sequential arm_run.remote for the remaining runs, then arm_eval per run; slice-level resume inside arm_run); (2) launched it with \modal run --detach\ (the flag must precede the script path; the first detached launch crashed because the entrypoint lacked the g4_remaining case - fixed).
+- **State:** app **ap-522zvpdbaxHzwAVrhBop2g** (state: ephemeral DETACHED, 2 tasks) is executing: run-20261202-full-none-s44 (slice 1 was interrupted mid-run by the earlier stop; it reruns from scratch via the resume logic - its partial in-flight progress was lost, ≈\.2-0.4, documented), then run-20261202-full-euau-s44, then arm_eval for both. No further local CLI action is required.
+- **Survivability:** the detached app is NOT tied to any local process - laptop shutdown, CLI exit or session end will NOT stop it. Monitoring when the machine returns: \python -m modal app logs ap-522zvpdbaxHzwAVrhBop2g\. Outputs accumulate on the volume under /logs/runs/<run_id>/.
+- **Budget:** spend limit \ + usage budget \ remain active (user-set); projected total ≈ \-25 <= \. The detached run cannot increase limits.
+- **Cost:** unchanged at the E-034 checkpoint level (~\.5) plus the aborted run-5 slice (~\.2-0.4) plus the seed-44 runs as they complete.
+- **Status:** G4 continuation EXECUTING SERVER-SIDE; final analysis + verdict after both runs complete (requires the laptop back for the local analysis step - the raw analysis needs the outputs pulled from the volume, or a future session).
