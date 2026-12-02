@@ -679,12 +679,15 @@ def evaluate(run_id: str) -> None:
 @app.local_entrypoint()
 def main(stage: str = "prep", seed: int = 42, run_id: str = "") -> None:
     if stage == "prep":
-        prep(seed=seed, run_id=run_id)
+        rid = prep.remote(seed=seed, run_id=run_id)
+        print("RUN_ID:", rid)
     elif stage == "smoke":
-        smoke(seed=seed, run_id=run_id)
+        summary = smoke.remote(seed=seed, run_id=run_id)
+        print("SMOKE SUMMARY:", json.dumps(summary, indent=1, default=str)[:4000])
     elif stage == "full":
-        full(seed=seed, run_id=run_id)
+        rid = full.remote(seed=seed, run_id=run_id)
+        print("RUN_ID:", rid)
     elif stage == "evaluate":
-        evaluate(run_id=run_id)
+        evaluate.remote(run_id=run_id)
     else:
         raise SystemExit("stage must be prep|smoke|full|evaluate")
