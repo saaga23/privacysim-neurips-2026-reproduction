@@ -1,6 +1,6 @@
 # PROJECT_STATE.md
 
-> **Snapshot of 2026-12-03T14:55Z (G4 PASSED — full three-seed experiment complete; the official claim is NOT falsified and is SUPPORTED for Qwen3.5-27B).** Maintained by Kilo. GitHub is the canonical
+> **Snapshot of 2026-12-03T15:45Z (G4 PASSED; G5 independent-validation workspace PREPARED — awaiting user approval for the validation-data upload + reviewer access).** Maintained by Kilo. GitHub is the canonical
 > home of project-control documents (this file, gate ledger, execution log,
 > decision log, code provenance). Hugging Face holds research artifacts.
 > A new session must be able to resume from this file plus
@@ -27,7 +27,8 @@
 ## Current phase and gate
 
 - **Phase:** G4 COMPLETE — the full three-seed experiment ran and was evaluated (six arm/seed runs, 1,000/1,000 rows each, authors' scorer unmodified). **Scientific verdict:** mean persona gain **+2.1491 pp ± 0.3489 (SD_run, k=3)** — positive in all seeds, bootstrap CIs exclude 0, Wilcoxon p ≤ 0.0172; the pre-registered falsification rule does not trigger → the official claim is **SUPPORTED** for Qwen3.5-27B (v1 gain +1.88, v2 +2.49; our +2.15 sits between, closer to v2). Single-model scope only.
-- **Current gate:** `G5 INDEPENDENT_VALIDATION` — **NOT RUN**: Lor/ML Intern re-scoring of the persisted outputs before any publication. G6 PUBLICATION (incl. security review + upstream license decision) after that.
+- **Phase:** G5 (user task name; ledger gate G6) workspace PREPARED — `validation/` docs @ `b14d8cd`, validation export built locally (56,400 rows, checksummed, private), private destination repo `saaga/privacysim-g5-validation` created (private, empty), Trackio backfilled for all six runs, reviewer access paths verified/documented. **Awaiting user approval** for (a) the validation-data upload and (b) the reviewer access choice (see `validation/G5_ROLE_ASSIGNMENTS.md`).
+- **Current gate:** `G6 INDEPENDENT_VALIDATION` — **BLOCKED** on the two user approvals above. No re-scoring has started.
 
 ## Completed
 
@@ -76,9 +77,10 @@ Full findings with evidence: `reviews/LOR_PROTOCOL_REVIEW.md` (HF) and `docs/aud
 
 ## Next exact action
 
-1. **USER decision — G4 COST_APPROVAL:** the measured full-experiment projection is ≈ **$22–27** (3 seeded runs × 2,000 thinking-enabled prompts at 737.5 tok/s measured decode; 1.5× margin ≈ $33–40). Approve, resize (e.g. 2 seeds first), or stop. No full run happens without this approval.
-2. **Kilo (after G4 approval):** raise the workspace budget to the approved figure (user dashboard action), run seeds 42/43/44 via `modal run modal_app.py --stage prep --seed S` + `--stage full --seed S` per seed, then `--stage evaluate` per run; Trackio logging per run; verdict per the pre-registered rules.
-3. Independent validation (Lor/ML Intern) after the runs; then publication gate.
+1. **USER approvals (two):** (a) approve uploading the validation export (56,400 pseudonymous per-question rows, sha256 2709fc23...) to the private repo \saaga/privacysim-g5-validation\; (b) choose the reviewer access path for Lor (see validation/G5_ROLE_ASSIGNMENTS.md: user-linked HF account / scoped token / public-aggregate fallback).
+2. **Kilo (after approvals):** upload the export + manifest to the private repo with checksums recorded in validation/G5_EVIDENCE_INDEX.md; hand the reviewers their briefs; collect G5_LOR_VALIDATION.md and G5_MLINTERN_VALIDATION.md; reconcile into reports/G5_RECONCILIATION.md.
+3. Then G6/publication gate (security review + upstream license decision + final Space).
+
 
 ## Actions requiring user approval
 
