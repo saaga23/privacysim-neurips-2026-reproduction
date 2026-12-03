@@ -63,3 +63,18 @@ record; nothing public has been switched on.
 | Public release / submission | NOT DONE (boundary held) | Space remains private @ ec607d29; nothing submitted |
 
 PDF updated to Rev 1.1 (sha256 aeb33132dec1237f86f0329a368e733d4331efca0743bdb72d5388f473327f42, 12 pages); Rev 1.1 copy saved to Downloads under ..._rev1.1.pdf because the owner has Rev 1.0 open in a viewer (overwrite blocked by file lock — replace both files when convenient).
+
+## G7 final pre-submission validation (2026-12-03, E-051) — NO PUBLICATION
+
+| Check | Status | Evidence |
+|---|---|---|
+| Mocked integration test of run_experiment.py (CPU only; synthetic non-participant fixtures; git/paid interfaces stubbed) | PASS 8/8 | tests/test_runner_mocked_integration.py (in the Space): stage order audit→GPU→score verified; missing creds block paid stage (rc=2, zero subprocess calls); credentials env-only (never in argv); audit failure blocks GPU; interrupted run → manifest completed=false + missing-files list; mocked recovery completes manifest; no participant data/UUIDs in manifest |
+| Stage 8 integrity manifest made real (was documentation-only) | DONE | run_experiment.py stage_manifest(): hashes local artifacts, flags missing expected files, never false-success |
+| Runner documentation upgraded | DONE | RUN_EXPERIMENT.md: one command, exact env versions, env-var credentials, hardware, measured cost (.74/), Modal account requirements, output tree, hash validation commands, verdict interpretation, public-repro vs private-validation distinction |
+| Results provenance audit | PASS | every Space statistic now origin-labelled (Kilo G4 frozen / Lor frozen / ML frozen / post-freeze diagnostic); bootstrap + Wilcoxon configurations never merged unlabeled; VERIFIED mapping with paper/reconstructed/differences/scope/persisted-output qualification; NOT all-8-models claim |
+| Trace handoff | PREPARED | TRACE_EXPORT_INSTRUCTIONS.md rewritten as owner checklists (M1-M8/L1-L8/K1-K3); no user action simulated; dataset layout + card planned |
+| Organiser clarifications | DRAFTED | ORGANISER_CLARIFICATION_REQUESTS.md: Q1 durable-records-as-logs, Q2 org-Space ownership, Q3 deadline timezone (org page: deadline Dec 13, no timezone published for submission cutoff; form TBD; winners TBD), Q4 trace dataset location |
+| Space final verification | PASS | private=True; runtime RUNNING; revision efc0eed5 (40 files); 0 prohibited files; corrected content verified live (provenance table, VERIFIED mapping, group-chat 7, 9,400 rows); staging↔deployed byte-compared; final secret/PII scan 0 hits |
+| PDF Rev 1.1 consistency with Space | PASS | 12 pages; key values/shas/job-id verified present in the rendered text |
+| Public release / submission | NOT DONE (boundary held) | no visibility change, no public repo change, no GPU, no submission |
+
