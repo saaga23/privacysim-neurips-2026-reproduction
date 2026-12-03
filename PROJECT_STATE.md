@@ -1,6 +1,6 @@
 # PROJECT_STATE.md
 
-> **Snapshot of 2026-12-03T15:45Z (G4 PASSED; G5 independent-validation workspace PREPARED — awaiting user approval for the validation-data upload + reviewer access).** Maintained by Kilo. GitHub is the canonical
+> **Snapshot of 2026-12-03T15:50Z (G5 data UPLOADED to the private repo; ML Intern access VERIFIED; Lor access pending ONE user action: fine-grained read-token setup).** Maintained by Kilo. GitHub is the canonical
 > home of project-control documents (this file, gate ledger, execution log,
 > decision log, code provenance). Hugging Face holds research artifacts.
 > A new session must be able to resume from this file plus
@@ -28,7 +28,7 @@
 
 - **Phase:** G4 COMPLETE — the full three-seed experiment ran and was evaluated (six arm/seed runs, 1,000/1,000 rows each, authors' scorer unmodified). **Scientific verdict:** mean persona gain **+2.1491 pp ± 0.3489 (SD_run, k=3)** — positive in all seeds, bootstrap CIs exclude 0, Wilcoxon p ≤ 0.0172; the pre-registered falsification rule does not trigger → the official claim is **SUPPORTED** for Qwen3.5-27B (v1 gain +1.88, v2 +2.49; our +2.15 sits between, closer to v2). Single-model scope only.
 - **Phase:** G5 (user task name; ledger gate G6) workspace PREPARED — `validation/` docs @ `b14d8cd`, validation export built locally (56,400 rows, checksummed, private), private destination repo `saaga/privacysim-g5-validation` created (private, empty), Trackio backfilled for all six runs, reviewer access paths verified/documented. **Awaiting user approval** for (a) the validation-data upload and (b) the reviewer access choice (see `validation/G5_ROLE_ASSIGNMENTS.md`).
-- **Current gate:** `G6 INDEPENDENT_VALIDATION` — **BLOCKED** on the two user approvals above. No re-scoring has started.
+- **Current gate:** `G6 INDEPENDENT_VALIDATION` — **WARNING**: validation data UPLOADED (private repo, verified); ML Intern READY (access verified via the existing session); Lor WAITING on the user's fine-grained read-token setup. No re-scoring has started.
 
 ## Completed
 
