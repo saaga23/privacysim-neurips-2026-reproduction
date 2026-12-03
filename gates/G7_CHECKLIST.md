@@ -30,3 +30,16 @@ record; nothing public has been switched on.
 3. **Export agent traces**: ML Intern Publish Trace, Lor session export, Kilo UI
    export (or accept the execution log as the labelled record).
 4. **Submission** once the form link appears.
+
+## G7 visual review pack (2026-12-03, this commit)
+
+- **PDF:** `privacysim-audit-work/g7_review_pack/PrivacySIM_G7_System_Architecture_and_Research_Review.pdf` (12 pages, A4 landscape) + copy at `Downloads/PrivacySIM_G7_System_Architecture_and_Research_Review.pdf`. sha256 `c708e90e1d0a0f138c1142929ea09d68f699b64ff8ce1c874c25223b1e7cd9a9` (2,116,810 bytes).
+- **Editable sources:** 5 Mermaid diagrams (\diagrams/*.mmd\) + rendered \svg/*.svg  + HTML source \pdf_src/briefing.html\ + \PDF_ARTIFACT_MANIFEST.json\ + pack README.
+- **Visual QA:** every page rendered to PNG (110 dpi) and inspected; issues found and
+  fixed during QA (tiny TB-diagrams → landscape layouts; duplicated footer; per-page
+  overflow). Final: no clipped text, no overlaps, single footer, 12 pages, fonts embedded.
+- **Factual grounding:** every number traced to frozen checksummed artifacts; evidence
+  anchors under each diagram; verification classes marked (directly verified /
+  commit-anchored / historical-unavailable / pending).
+- **Privacy:** pack stays local; NOT uploaded to any public repo.
+
