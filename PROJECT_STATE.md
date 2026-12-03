@@ -1,6 +1,6 @@
 # PROJECT_STATE.md
 
-> **Snapshot of 2026-12-03T16:45Z (G5 data UPLOADED and verified; ML Intern script executed AS-IS — CRASHED; crash + findings returned to ML Intern via the shared route; Lor token setup still pending).** Maintained by Kilo. GitHub is the canonical
+> **Snapshot of 2026-12-03T18:30Z (G6/G5 COMPLETE — three-way reconciliation from machine-verified artifacts; gate ledger G6 = PASS; G7 publication NOT RUN).** Maintained by Kilo. GitHub is the canonical
 > home of project-control documents (this file, gate ledger, execution log,
 > decision log, code provenance). Hugging Face holds research artifacts.
 > A new session must be able to resume from this file plus
@@ -27,8 +27,8 @@
 ## Current phase and gate
 
 - **Phase:** G4 COMPLETE — the full three-seed experiment ran and was evaluated (six arm/seed runs, 1,000/1,000 rows each, authors' scorer unmodified). **Scientific verdict:** mean persona gain **+2.1491 pp ± 0.3489 (SD_run, k=3)** — positive in all seeds, bootstrap CIs exclude 0, Wilcoxon p ≤ 0.0172; the pre-registered falsification rule does not trigger → the official claim is **SUPPORTED** for Qwen3.5-27B (v1 gain +1.88, v2 +2.49; our +2.15 sits between, closer to v2). Single-model scope only.
-- **Phase:** G5 (user task name; ledger gate G6) workspace PREPARED — `validation/` docs @ `b14d8cd`, validation export built locally (56,400 rows, checksummed, private), private destination repo `saaga/privacysim-g5-validation` created (private, empty), Trackio backfilled for all six runs, reviewer access paths verified/documented. **Awaiting user approval** for (a) the validation-data upload and (b) the reviewer access choice (see `validation/G5_ROLE_ASSIGNMENTS.md`).
-- **Current gate:** `G6 INDEPENDENT_VALIDATION` — **BLOCKED**: ML Intern's g5_reconstruction.py executed AS-IS and CRASHED (KeyError: single-arm pivot in stratified_paired_bootstrap; equal_weighted lacks an arm filter — both documented in G5_EXECUTION_REPORT.md on the private repo). Correction requested from ML Intern via the shared route; Kilo did NOT modify the independent script. Lor token setup still pending. No re-scoring has started.
+- **Phase:** **G5/G6 INDEPENDENT VALIDATION — COMPLETE (2026-12-03).** Both reviewers' frozen artifacts machine-verified and reconciled: Lor's bundle (report sha256 `7d84c7b3…` exact; freeze 2026-12-03T17:10:54Z preserved; published byte-identical to the private repo `saaga/privacysim-g5-validation` @ `769e8c10…`, 17/17 readback) and ML Intern's frozen aggregate (`saaga/g5-ml-intern-reconstruction` @ `c4d39fb3…`, sha256 `897fde3f…` exact; job `6b11a2d29a452457e185f831` COMPLETED; 12/12 tests re-run locally). Full-precision three-way agreement on all core statistics (mean gain +2.1491229324562653 pp); Wilcoxon discrepancies root-caused (percent-vs-fraction per-user accuracy tie handling; Lor + ML reproduced exactly; Kilo's E-041 statistic delta ≤ 15 rank units recorded as an environment-provenance note); missingness reconciled (30 empty rows = 3 participant-runs, 3 distinct participants); six-run slice-regeneration audit PASS (all six outputs hash-verified against expected prefixes and volume records; slices reconstruct outputs byte-exactly; regenerated slices contain 0 stub rows; 1,000 unique participants per run); per-study gains agree ≤ 3.2e-4 pp; healthcare negative finding preserved (interpretation remains hypothesis-only). Deliverables: `reports/G5_RECONCILIATION.md` + `reports/g5_reconciliation_aggregate.json` + 8 diagnostic JSONs + `metadata/g5_artifact_manifest.json.md`.
+- **Current gate:** `G7 PUBLICATION` — NOT RUN (requires security review + upstream-license decision + final Space).
 
 ## Completed
 
@@ -77,9 +77,8 @@ Full findings with evidence: `reviews/LOR_PROTOCOL_REVIEW.md` (HF) and `docs/aud
 
 ## Next exact action
 
-1. **USER approvals (two):** (a) approve uploading the validation export (56,400 pseudonymous per-question rows, sha256 2709fc23...) to the private repo \saaga/privacysim-g5-validation\; (b) choose the reviewer access path for Lor (see validation/G5_ROLE_ASSIGNMENTS.md: user-linked HF account / scoped token / public-aggregate fallback).
-2. **Kilo (after approvals):** upload the export + manifest to the private repo with checksums recorded in validation/G5_EVIDENCE_INDEX.md; hand the reviewers their briefs; collect G5_LOR_VALIDATION.md and G5_MLINTERN_VALIDATION.md; reconcile into reports/G5_RECONCILIATION.md.
-3. Then G6/publication gate (security review + upstream license decision + final Space).
+1. **G7 PUBLICATION (not started):** security review, upstream-license review (G-3), final submission Space, sanitized trace publication decision (agent session traces remain unpublished; ML Intern's in-repo execution log is partial evidence only).
+2. Optional (transparency): publish the percent-vs-fraction Wilcoxon note together with the recorded scipy versions if the E-041 environment is ever reconstructed.
 
 
 ## Actions requiring user approval

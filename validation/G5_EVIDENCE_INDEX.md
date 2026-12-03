@@ -37,11 +37,11 @@ outputs.csv sha256 values match the Modal volume records exactly (2026-12-03).
 Backed up to the private bucket `saaga/privacysim-private/runs/…`
 (re-synced 2026-12-03 after slice recovery).
 
-## Validation export (UPLOADED — user-approved 2026-12-03; visibility issue resolved)
+## Validation export (UPLOADED — user-approved 2026-12-03; visibility issue resolved; ML Intern's frozen reconstruction @ `c4d39fb3…` verified 2026-12-03, aggregate sha256 `897fde3f…b145`; Lor's frozen bundle published to `independent_reviews/lor/` @ `769e8c10`, readback-verified 17/17)
 
 | Item | Value |
 |------|-------|
-| Original repo | private HF dataset `saaga/privacysim-g5-validation` @ `653fcfda` (upload commits `d46594dd`/`3481da1c`/`e9de801` verified in history) |
+| Original repo | private HF dataset `saaga/privacysim-g5-validation` @ `769e8c10cf7aa7985af5c04f4ced0f3416a50f22` (upload commits `d46594dd`/`3481da1c`/`e9de801` + Lor evidence publication `769e8c10` verified in history) |
 | Mirror for ML Intern | `saaga/g5-ml-intern-reconstruction` @ `validation_input/g5_validation_cases.csv` (server-side Xet copy; repo private) |
 | File | `g5_validation_cases.csv` |
 | Rows | 56,400 (6 runs × 9,400 questions) |

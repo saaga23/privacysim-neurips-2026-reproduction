@@ -1,0 +1,17 @@
+{
+ "label": "post-freeze missingness reconciliation (Kilo, from export sha 2709fc23...)",
+ "empty_model_answers_total": 30,
+ "empty_by_seed_arm_study": {
+  "42|euau|llm healthcare consultation": 10,
+  "42|none|ai agent permissions": 10,
+  "43|euau|llm healthcare consultation": 10
+ },
+ "participant_runs_fully_empty": {
+  "REDACTED-pseudonymous-IDs-kept-private": null
+ },
+ "participant_runs_fully_empty_count": 3,
+ "participant_runs_partial_empty_count": 0,
+ "participant_runs_clean_count": 5997,
+ "distinct_participants_with_empty": 3,
+ "privacy_note": "three participant-runs fully empty (1 each in s42-none, s42-euau, s43-euau); pseudonymous IDs not published"
+}

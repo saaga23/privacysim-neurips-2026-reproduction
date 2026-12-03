@@ -1,0 +1,137 @@
+{
+ "label": "G5 final three-way reconciliation (post-freeze diagnostic, Kilo 2026-12-03)",
+ "sources": {
+  "lor": "frozen/g5_lor_scores.json sha256 8a7a92d8... (freeze 2026-12-03T17:10:54Z)",
+  "ml_intern": "outputs/g5_aggregate.json @ saaga/g5-ml-intern-reconstruction c4d39fb3 sha256 897fde3f...",
+  "kilo_g4": "reports/g4_statistics.json (frozen 2026-12-03, E-041)"
+ },
+ "core_agreement": {
+  "six_run_primary_acc_exact_match_lor_ml": true,
+  "kilo_record_rounding_only": true,
+  "mean_gain_pp_full_precision": {
+   "lor": 2.1491229324562653,
+   "ml": 2.1491229324562653,
+   "kilo_4dp": 2.1491
+  },
+  "sd_gain_pp_full_precision": {
+   "lor": 0.3489069194374047,
+   "ml": 0.0034890691943740364,
+   "kilo_4dp": 0.3489
+  },
+  "max_abs_diff_lor_vs_ml_all_rows": 0.04038051691318012,
+  "max_abs_diff_lor_vs_kilo_4dp": 0.0913571428571428
+ },
+ "wilcoxon": {
+  "per_seed_n": {
+   "42": 998,
+   "43": 999,
+   "44": 1000
+  },
+  "zero_method": "wilcox (exact zeros dropped), pratt recorded by Lor",
+  "alternative": "two-sided",
+  "mode": "approx/asymptotic",
+  "reproduced": {
+   "lor_postfreeze_per_seed_stat": [
+    125055.0,
+    137101.5,
+    125156.0
+   ],
+   "ml_primary_stat": [
+    124319.0,
+    136443.5,
+    125414.5
+   ],
+   "ml_strict_stat": [
+    125144.0,
+    137173.0,
+    125414.5
+   ],
+   "lor_run_averaged": {
+    "n": 997,
+    "stat": 171085.5,
+    "p": 0.0030604960645325002
+   }
+  },
+  "root_cause_scale_difference": "fraction-scale vs percent-scale per-user accuracy changes tie grouping (verified empirically: same data yields 125055 percent vs 124319 fraction for s42)",
+  "kilo_e041_stat": [
+   125048.0,
+   137090.5,
+   125171.0
+  ],
+  "kilo_delta_explanation": "environment tie-handling artifact (scipy version at E-041 unrecorded); deltas <= 15 rank units; p scale and conclusion unchanged; frozen records not altered",
+  "all_configs_conclusion": "every recorded configuration p < 0.05 in every seed"
+ },
+ "missingness": {
+  "empty_answer_rows": 30,
+  "participant_runs_fully_empty": 3,
+  "distinct_participants": 3,
+  "partial_participant_runs": 0,
+  "clusters": {
+   "42|none|AAP": 10,
+   "42|euau|HC": 10,
+   "43|euau|HC": 10
+  },
+  "zero_compared_per_run_max": 1,
+  "compatibility": "Lor 3 participant-runs == ML 30 rows == Kilo missing 10/10/10: same observation at different counting units"
+ },
+ "per_study_mean_gain_pp": {
+  "llm conversational agents": 6.67,
+  "llm chatbot": 4.12,
+  "ai agent permissions": 1.45,
+  "chatbot group chat": 0.05,
+  "llm healthcare consultation": -1.56
+ },
+ "healthcare": {
+  "negative_in_all_seeds": true,
+  "per_seed": [
+   -1.84,
+   -2.09,
+   -0.75
+  ],
+  "causal_claim": "hypothesis only - persona text not in export"
+ },
+ "slice_regeneration": {
+  "all_six_outputs_hash_verified": true,
+  "expected_prefixes_match": true,
+  "recorded_volume_hashes_match": true,
+  "local_copies_identical": true,
+  "slice_concat_reconstructs_outputs": true,
+  "regenerated_slices": [
+   "euau-s42/00500-01000",
+   "none-s44/00500-01000",
+   "euau-s44/00000-00500"
+  ],
+  "regenerated_slice_stub_rows": 0,
+  "per_run_rows": 1000,
+  "duplicate_uuids": 0
+ },
+ "privacy": {
+  "private_repos": [
+   "saaga/privacysim-g5-validation",
+   "saaga/g5-ml-intern-reconstruction"
+  ],
+  "lor_bundle_published_rev": "769e8c10cf7aa7985af5c04f4ced0f3416a50f22",
+  "readback_verified_files": 17,
+  "participant_data_public": false
+ },
+ "gate_decision": {
+  "ml_intern": "PASS",
+  "lor": "PASS",
+  "kilo_g4": "PASS",
+  "numerical_agreement": "PASS",
+  "wilcoxon": "PASS (environment note)",
+  "missingness": "PASS",
+  "mapping": "PASS",
+  "slice_regeneration": "PASS",
+  "provenance": "PASS (job-log note)",
+  "privacy": "PASS",
+  "overall_G6": "COMPLETE"
+ },
+ "limitations": [
+  "E-041 Wilcoxon statistic not exactly reproducible (scipy version unrecorded; <=15 rank-unit delta)",
+  "generation-time protocol rests on metadata+logs; no re-execution authorized",
+  "historical Modal job logs no longer retrievable (ephemeral apps)",
+  "agent session traces not published",
+  "k=3 imprecise SD_run"
+ ]
+}

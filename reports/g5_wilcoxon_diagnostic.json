@@ -1,0 +1,187 @@
+{
+ "label": "post-freeze standardized Wilcoxon diagnostic (Kilo, CPU)",
+ "scipy_version": "1.18.1",
+ "seed_vectors": {
+  "42": {
+   "primary_n": 1000,
+   "strict_n": 1000,
+   "n_zero_diffs_primary": 253,
+   "n_zero_diffs_strict": 253
+  },
+  "43": {
+   "primary_n": 1000,
+   "strict_n": 1000,
+   "n_zero_diffs_primary": 213,
+   "n_zero_diffs_strict": 213
+  },
+  "44": {
+   "primary_n": 1000,
+   "strict_n": 1000,
+   "n_zero_diffs_primary": 248,
+   "n_zero_diffs_strict": 248
+  }
+ },
+ "configs": {
+  "primary_wilcox_two_sided": {
+   "vector": "primary",
+   "zero_method": "wilcox",
+   "alternative": "two-sided",
+   "drop_zero_pairs": false,
+   "results": {
+    "42": {
+     "n": 1000,
+     "statistic": 125900.0,
+     "p_value": 0.018547435974087475
+    },
+    "43": {
+     "n": 1000,
+     "statistic": 137821.5,
+     "p_value": 0.006531568903424603
+    },
+    "44": {
+     "n": 1000,
+     "statistic": 125156.0,
+     "p_value": 0.005562058592300032
+    }
+   }
+  },
+  "primary_wilcox_greater": {
+   "vector": "primary",
+   "zero_method": "wilcox",
+   "alternative": "greater",
+   "drop_zero_pairs": false,
+   "results": {
+    "42": {
+     "n": 1000,
+     "statistic": 153478.0,
+     "p_value": 0.009273717987043737
+    },
+    "43": {
+     "n": 1000,
+     "statistic": 172256.5,
+     "p_value": 0.0032657844517123016
+    },
+    "44": {
+     "n": 1000,
+     "statistic": 157972.0,
+     "p_value": 0.002781029296150016
+    }
+   }
+  },
+  "primary_pratt_two_sided": {
+   "vector": "primary",
+   "zero_method": "pratt",
+   "alternative": "two-sided",
+   "drop_zero_pairs": false,
+   "results": {
+    "42": {
+     "n": 1000,
+     "statistic": 214703.0,
+     "p_value": 0.031026465533055693
+    },
+    "43": {
+     "n": 1000,
+     "statistic": 217909.5,
+     "p_value": 0.02074122192233731
+    },
+    "44": {
+     "n": 1000,
+     "statistic": 212948.0,
+     "p_value": 0.015563427907094748
+    }
+   }
+  },
+  "primary_pratt_dropzero_two_sided": {
+   "vector": "primary",
+   "zero_method": "pratt",
+   "alternative": "two-sided",
+   "drop_zero_pairs": true,
+   "results": {
+    "42": {
+     "n": 747,
+     "statistic": 125900.0,
+     "p_value": 0.018547435974087475
+    },
+    "43": {
+     "n": 787,
+     "statistic": 137821.5,
+     "p_value": 0.006531568903424603
+    },
+    "44": {
+     "n": 752,
+     "statistic": 125156.0,
+     "p_value": 0.005562058592300032
+    }
+   }
+  },
+  "strict_wilcox_two_sided": {
+   "vector": "strict",
+   "zero_method": "wilcox",
+   "alternative": "two-sided",
+   "drop_zero_pairs": false,
+   "results": {
+    "42": {
+     "n": 1000,
+     "statistic": 125900.0,
+     "p_value": 0.018547435974087475
+    },
+    "43": {
+     "n": 1000,
+     "statistic": 137821.5,
+     "p_value": 0.006531568903424603
+    },
+    "44": {
+     "n": 1000,
+     "statistic": 125156.0,
+     "p_value": 0.005562058592300032
+    }
+   }
+  },
+  "strict_wilcox_greater": {
+   "vector": "strict",
+   "zero_method": "wilcox",
+   "alternative": "greater",
+   "drop_zero_pairs": false,
+   "results": {
+    "42": {
+     "n": 1000,
+     "statistic": 153478.0,
+     "p_value": 0.009273717987043737
+    },
+    "43": {
+     "n": 1000,
+     "statistic": 172256.5,
+     "p_value": 0.0032657844517123016
+    },
+    "44": {
+     "n": 1000,
+     "statistic": 157972.0,
+     "p_value": 0.002781029296150016
+    }
+   }
+  },
+  "strict_pratt_two_sided": {
+   "vector": "strict",
+   "zero_method": "pratt",
+   "alternative": "two-sided",
+   "drop_zero_pairs": false,
+   "results": {
+    "42": {
+     "n": 1000,
+     "statistic": 214703.0,
+     "p_value": 0.031026465533055693
+    },
+    "43": {
+     "n": 1000,
+     "statistic": 217909.5,
+     "p_value": 0.02074122192233731
+    },
+    "44": {
+     "n": 1000,
+     "statistic": 212948.0,
+     "p_value": 0.015563427907094748
+    }
+   }
+  }
+ }
+}

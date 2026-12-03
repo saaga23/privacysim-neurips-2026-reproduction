@@ -1,0 +1,39 @@
+{
+ "label": "post-freeze diagnostic: Kilo-config Wilcoxon recomputation",
+ "scipy_version": "1.18.1",
+ "per_seed": {
+  "42": {
+   "merged_rows": 998,
+   "after_dropna": 998,
+   "wilcox_stat": 125055.0,
+   "wilcox_p": 0.01727487059144505,
+   "pratt_stat": 213605.0,
+   "pratt_p": 0.029688397344056188,
+   "strict_wilcox_stat": 125900.0,
+   "strict_wilcox_p": 0.018547435974087475,
+   "n_zero_diffs": 253
+  },
+  "43": {
+   "merged_rows": 999,
+   "after_dropna": 999,
+   "wilcox_stat": 137101.5,
+   "wilcox_p": 0.005490165819372549,
+   "pratt_stat": 216976.5,
+   "pratt_p": 0.0180750905052679,
+   "strict_wilcox_stat": 137821.5,
+   "strict_wilcox_p": 0.006531568903424603,
+   "n_zero_diffs": 213
+  },
+  "44": {
+   "merged_rows": 1000,
+   "after_dropna": 1000,
+   "wilcox_stat": 125156.0,
+   "wilcox_p": 0.005562058592300032,
+   "pratt_stat": 212948.0,
+   "pratt_p": 0.015563427907094748,
+   "strict_wilcox_stat": 125156.0,
+   "strict_wilcox_p": 0.005562058592300032,
+   "n_zero_diffs": 248
+  }
+ }
+}

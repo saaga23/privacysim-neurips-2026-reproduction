@@ -1,0 +1,804 @@
+{
+ "label": "post-freeze three-way reconciliation (Kilo, 2026-12-03)",
+ "sources": {
+  "lor": "frozen/g5_lor_scores.json sha256 8a7a92d8... (freeze 2026-12-03T17:10:54Z)",
+  "ml_intern": "outputs/g5_aggregate.json @ saaga/g5-ml-intern-reconstruction c4d39fb3 sha256 897fde3f...",
+  "kilo_g4": "reports/g4_statistics.json (frozen 2026-12-03, E-041)"
+ },
+ "rows": [
+  {
+   "metric": "seed42_none_acc_pct",
+   "lor": 35.41827541827542,
+   "ml_intern": 35.41827541827542,
+   "kilo_g4": 35.4183,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": 2.458172458119634e-05,
+   "note": ""
+  },
+  {
+   "metric": "seed42_euau_acc_pct",
+   "lor": 37.230087230087236,
+   "ml_intern": 37.230087230087236,
+   "kilo_g4": 37.2301,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": 1.2769912764554192e-05,
+   "note": ""
+  },
+  {
+   "metric": "seed42_gain_pp",
+   "lor": 1.8118118118118147,
+   "ml_intern": 1.8118118118118143,
+   "kilo_g4": 1.8118,
+   "diff_lor_vs_ml": 4.440892098500626e-16,
+   "diff_lor_vs_kilo": 1.1811811814643747e-05,
+   "note": ""
+  },
+  {
+   "metric": "seed42_none_strict_pct",
+   "lor": 35.38285714285715,
+   "ml_intern": 35.38285714285714,
+   "kilo_g4": 35.3829,
+   "diff_lor_vs_ml": 7.105427357601002e-15,
+   "diff_lor_vs_kilo": 4.285714285146014e-05,
+   "note": ""
+  },
+  {
+   "metric": "seed42_euau_strict_pct",
+   "lor": 37.19285714285714,
+   "ml_intern": 37.19285714285714,
+   "kilo_g4": 37.1929,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": 4.285714285856557e-05,
+   "note": ""
+  },
+  {
+   "metric": "seed42_gain_strict_pp",
+   "lor": 1.8099999999999952,
+   "ml_intern": 1.8100000000000005,
+   "kilo_g4": 1.81,
+   "diff_lor_vs_ml": 5.329070518200751e-15,
+   "diff_lor_vs_kilo": 4.884981308350689e-15,
+   "note": ""
+  },
+  {
+   "metric": "seed42_none_equal_weight_pct",
+   "lor": 35.42411342426418,
+   "ml_intern": 35.42411342426418,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": null,
+   "note": "not reported by Kilo G4"
+  },
+  {
+   "metric": "seed42_euau_equal_weight_pct",
+   "lor": 37.22552045944006,
+   "ml_intern": 37.225520459440055,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": 7.105427357601002e-15,
+   "diff_lor_vs_kilo": null,
+   "note": "not reported by Kilo G4"
+  },
+  {
+   "metric": "seed43_none_acc_pct",
+   "lor": 34.85857142857143,
+   "ml_intern": 34.85857142857143,
+   "kilo_g4": 34.8586,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": 2.8571428572377044e-05,
+   "note": ""
+  },
+  {
+   "metric": "seed43_euau_acc_pct",
+   "lor": 36.98555698555698,
+   "ml_intern": 36.98555698555698,
+   "kilo_g4": 36.9856,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": 4.301444301546553e-05,
+   "note": ""
+  },
+  {
+   "metric": "seed43_gain_pp",
+   "lor": 2.1269855569855523,
+   "ml_intern": 2.126985556985556,
+   "kilo_g4": 2.127,
+   "diff_lor_vs_ml": 3.552713678800501e-15,
+   "diff_lor_vs_kilo": 1.4443014447529379e-05,
+   "note": ""
+  },
+  {
+   "metric": "seed43_none_strict_pct",
+   "lor": 34.85857142857143,
+   "ml_intern": 34.85857142857143,
+   "kilo_g4": 34.8586,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": 2.8571428572377044e-05,
+   "note": ""
+  },
+  {
+   "metric": "seed43_euau_strict_pct",
+   "lor": 36.94857142857143,
+   "ml_intern": 36.94857142857143,
+   "kilo_g4": 36.9486,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": 2.8571428572377044e-05,
+   "note": ""
+  },
+  {
+   "metric": "seed43_gain_strict_pp",
+   "lor": 2.0899999999999963,
+   "ml_intern": 2.089999999999997,
+   "kilo_g4": 2.09,
+   "diff_lor_vs_ml": 8.881784197001252e-16,
+   "diff_lor_vs_kilo": 3.552713678800501e-15,
+   "note": ""
+  },
+  {
+   "metric": "seed43_none_equal_weight_pct",
+   "lor": 34.85857142857143,
+   "ml_intern": 34.85857142857143,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": null,
+   "note": "not reported by Kilo G4"
+  },
+  {
+   "metric": "seed43_euau_equal_weight_pct",
+   "lor": 36.97997846374731,
+   "ml_intern": 36.97997846374731,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": null,
+   "note": "not reported by Kilo G4"
+  },
+  {
+   "metric": "seed44_none_acc_pct",
+   "lor": 34.82,
+   "ml_intern": 34.82,
+   "kilo_g4": 34.82,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": 0.0,
+   "note": ""
+  },
+  {
+   "metric": "seed44_euau_acc_pct",
+   "lor": 37.32857142857143,
+   "ml_intern": 37.32857142857143,
+   "kilo_g4": 37.3286,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": 2.8571428572377044e-05,
+   "note": ""
+  },
+  {
+   "metric": "seed44_gain_pp",
+   "lor": 2.508571428571429,
+   "ml_intern": 2.5085714285714267,
+   "kilo_g4": 2.5086,
+   "diff_lor_vs_ml": 2.220446049250313e-15,
+   "diff_lor_vs_kilo": 2.8571428571044777e-05,
+   "note": ""
+  },
+  {
+   "metric": "seed44_none_strict_pct",
+   "lor": 34.82,
+   "ml_intern": 34.82,
+   "kilo_g4": 34.82,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": 0.0,
+   "note": ""
+  },
+  {
+   "metric": "seed44_euau_strict_pct",
+   "lor": 37.32857142857143,
+   "ml_intern": 37.32857142857143,
+   "kilo_g4": 37.3286,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": 2.8571428572377044e-05,
+   "note": ""
+  },
+  {
+   "metric": "seed44_gain_strict_pp",
+   "lor": 2.508571428571429,
+   "ml_intern": 2.5085714285714267,
+   "kilo_g4": 2.5086,
+   "diff_lor_vs_ml": 2.220446049250313e-15,
+   "diff_lor_vs_kilo": 2.8571428571044777e-05,
+   "note": ""
+  },
+  {
+   "metric": "seed44_none_equal_weight_pct",
+   "lor": 34.82,
+   "ml_intern": 34.82,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": null,
+   "note": "not reported by Kilo G4"
+  },
+  {
+   "metric": "seed44_euau_equal_weight_pct",
+   "lor": 37.32857142857143,
+   "ml_intern": 37.328571428571436,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": 7.105427357601002e-15,
+   "diff_lor_vs_kilo": null,
+   "note": "not reported by Kilo G4"
+  },
+  {
+   "metric": "mean_none_acc_pct",
+   "lor": 35.03228228228229,
+   "ml_intern": 35.03228228228228,
+   "kilo_g4": 35.0323,
+   "diff_lor_vs_ml": 7.105427357601002e-15,
+   "diff_lor_vs_kilo": 1.7717717710752368e-05,
+   "note": ""
+  },
+  {
+   "metric": "mean_euau_acc_pct",
+   "lor": 37.181405214738554,
+   "ml_intern": 37.18140521473855,
+   "kilo_g4": 37.1814,
+   "diff_lor_vs_ml": 7.105427357601002e-15,
+   "diff_lor_vs_kilo": 5.214738557413057e-06,
+   "note": ""
+  },
+  {
+   "metric": "sd_none_acc_pct",
+   "lor": 0.33483572770968234,
+   "ml_intern": null,
+   "kilo_g4": 0.3348,
+   "diff_lor_vs_ml": null,
+   "diff_lor_vs_kilo": 3.5727709682353836e-05,
+   "note": "ML does not report arm SDs"
+  },
+  {
+   "metric": "sd_euau_acc_pct",
+   "lor": 0.17661308273436335,
+   "ml_intern": null,
+   "kilo_g4": 0.1766,
+   "diff_lor_vs_ml": null,
+   "diff_lor_vs_kilo": 1.3082734363345505e-05,
+   "note": "ML does not report arm SDs"
+  },
+  {
+   "metric": "mean_gain_pp",
+   "lor": 2.1491229324562653,
+   "ml_intern": 2.1491229324562653,
+   "kilo_g4": 2.1491,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": 2.293245626550089e-05,
+   "note": ""
+  },
+  {
+   "metric": "sd_gain_pp",
+   "lor": 0.3489069194374047,
+   "ml_intern": 0.34890691943740365,
+   "kilo_g4": 0.3489,
+   "diff_lor_vs_ml": 1.0547118733938987e-15,
+   "diff_lor_vs_kilo": 6.9194374047176765e-06,
+   "note": ""
+  },
+  {
+   "metric": "twice_sd_gain_pp",
+   "lor": 0.6978138388748094,
+   "ml_intern": 0.6978138388748073,
+   "kilo_g4": 0.6979,
+   "diff_lor_vs_ml": 2.1094237467877974e-15,
+   "diff_lor_vs_kilo": 8.616112519055363e-05,
+   "note": ""
+  },
+  {
+   "metric": "mean_gain_strict_pp",
+   "lor": 2.1361904761904733,
+   "ml_intern": 2.1361904761904746,
+   "kilo_g4": 2.1362,
+   "diff_lor_vs_ml": 1.3322676295501878e-15,
+   "diff_lor_vs_kilo": 9.523809526790217e-06,
+   "note": ""
+  },
+  {
+   "metric": "mean_gain_equal_weight_pp",
+   "lor": 2.1437951663077306,
+   "ml_intern": null,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": null,
+   "diff_lor_vs_kilo": null,
+   "note": "not reported by ML/Kilo in this form"
+  },
+  {
+   "metric": "seed42_bootstrap_ci_low_pp",
+   "lor": 0.4032160804020101,
+   "ml_intern": 0.36784282851417116,
+   "kilo_g4": 0.3929895908111985,
+   "diff_lor_vs_ml": 0.03537325188783896,
+   "diff_lor_vs_kilo": 0.010226489590811627,
+   "note": "different RNG/resamples: Lor seed7/2000, ML 20260101/5000, Kilo seed D-018/5000"
+  },
+  {
+   "metric": "seed42_bootstrap_ci_high_pp",
+   "lor": 3.243259152907394,
+   "ml_intern": 3.2780561122244487,
+   "kilo_g4": 3.2792379755922454,
+   "diff_lor_vs_ml": 0.03479695931705473,
+   "diff_lor_vs_kilo": 0.03597882268485142,
+   "note": "different RNG/resamples: Lor seed7/2000, ML 20260101/5000, Kilo seed D-018/5000"
+  },
+  {
+   "metric": "seed42_bootstrap_point_pp",
+   "lor": 1.8182412060301505,
+   "ml_intern": null,
+   "kilo_g4": 1.8286279712849967,
+   "diff_lor_vs_ml": null,
+   "diff_lor_vs_kilo": 0.010386765254846164,
+   "note": "ML/point in gain_mean per seed run"
+  },
+  {
+   "metric": "seed42_bootstrap_n_pairs",
+   "lor": 998,
+   "ml_intern": null,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": null,
+   "diff_lor_vs_kilo": null,
+   "note": "Kilo not recorded in g4_statistics.json"
+  },
+  {
+   "metric": "seed43_bootstrap_ci_low_pp",
+   "lor": 0.7660804020100501,
+   "ml_intern": 0.7306592306592308,
+   "kilo_g4": 0.7241724694903099,
+   "diff_lor_vs_ml": 0.03542117135081935,
+   "diff_lor_vs_kilo": 0.04190793251974023,
+   "note": "different RNG/resamples: Lor seed7/2000, ML 20260101/5000, Kilo seed D-018/5000"
+  },
+  {
+   "metric": "seed43_bootstrap_ci_high_pp",
+   "lor": 3.5203230437903805,
+   "ml_intern": 3.5607035607035606,
+   "kilo_g4": 3.540992821249099,
+   "diff_lor_vs_ml": 0.04038051691318012,
+   "diff_lor_vs_kilo": 0.020669777458718563,
+   "note": "different RNG/resamples: Lor seed7/2000, ML 20260101/5000, Kilo seed D-018/5000"
+  },
+  {
+   "metric": "seed43_bootstrap_point_pp",
+   "lor": 2.1279396984924626,
+   "ml_intern": null,
+   "kilo_g4": 2.132742946159368,
+   "diff_lor_vs_ml": null,
+   "diff_lor_vs_kilo": 0.004803247666905541,
+   "note": "ML/point in gain_mean per seed run"
+  },
+  {
+   "metric": "seed43_bootstrap_n_pairs",
+   "lor": 999,
+   "ml_intern": null,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": null,
+   "diff_lor_vs_kilo": null,
+   "note": "Kilo not recorded in g4_statistics.json"
+  },
+  {
+   "metric": "seed44_bootstrap_ci_low_pp",
+   "lor": 0.9657142857142856,
+   "ml_intern": 0.9942857142857148,
+   "kilo_g4": 1.0570714285714284,
+   "diff_lor_vs_ml": 0.028571428571429136,
+   "diff_lor_vs_kilo": 0.0913571428571428,
+   "note": "different RNG/resamples: Lor seed7/2000, ML 20260101/5000, Kilo seed D-018/5000"
+  },
+  {
+   "metric": "seed44_bootstrap_ci_high_pp",
+   "lor": 4.034285714285714,
+   "ml_intern": 4.005749999999999,
+   "kilo_g4": 4.038607142857142,
+   "diff_lor_vs_ml": 0.028535714285714775,
+   "diff_lor_vs_kilo": 0.004321428571428143,
+   "note": "different RNG/resamples: Lor seed7/2000, ML 20260101/5000, Kilo seed D-018/5000"
+  },
+  {
+   "metric": "seed44_bootstrap_point_pp",
+   "lor": 2.5085714285714285,
+   "ml_intern": null,
+   "kilo_g4": 2.5099045714285717,
+   "diff_lor_vs_ml": null,
+   "diff_lor_vs_kilo": 0.0013331428571432546,
+   "note": "ML/point in gain_mean per seed run"
+  },
+  {
+   "metric": "seed44_bootstrap_n_pairs",
+   "lor": 1000,
+   "ml_intern": null,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": null,
+   "diff_lor_vs_kilo": null,
+   "note": "Kilo not recorded in g4_statistics.json"
+  },
+  {
+   "metric": "seed42_wilcoxon_p_lor_frozen_vs_ml",
+   "lor": null,
+   "ml_intern": 0.012652586333450047,
+   "kilo_g4": 0.017218633492765582,
+   "diff_lor_vs_ml": null,
+   "diff_lor_vs_kilo": null,
+   "note": "Lor's frozen JSON has only the run-averaged test; per-seed values are Lor post-freeze"
+  },
+  {
+   "metric": "seed43_wilcoxon_p_lor_frozen_vs_ml",
+   "lor": null,
+   "ml_intern": 0.004181467185093434,
+   "kilo_g4": 0.005460818853803507,
+   "diff_lor_vs_ml": null,
+   "diff_lor_vs_kilo": null,
+   "note": "Lor's frozen JSON has only the run-averaged test; per-seed values are Lor post-freeze"
+  },
+  {
+   "metric": "seed44_wilcoxon_p_lor_frozen_vs_ml",
+   "lor": null,
+   "ml_intern": 0.006633341139170417,
+   "kilo_g4": 0.005605511890909641,
+   "diff_lor_vs_ml": null,
+   "diff_lor_vs_kilo": null,
+   "note": "Lor's frozen JSON has only the run-averaged test; per-seed values are Lor post-freeze"
+  },
+  {
+   "metric": "wilcoxon_run_averaged_p_lor_frozen",
+   "lor": 0.0030604960645325002,
+   "ml_intern": null,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": null,
+   "diff_lor_vs_kilo": null,
+   "note": "n=997, stat 171085.5; no pooled analogue in ML or Kilo"
+  },
+  {
+   "metric": "seed42_none_missing",
+   "lor": 10,
+   "ml_intern": 10,
+   "kilo_g4": 10,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed42_none_unmapped",
+   "lor": 0,
+   "ml_intern": 0,
+   "kilo_g4": 0,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed42_none_zero_compared_users",
+   "lor": 1,
+   "ml_intern": 1,
+   "kilo_g4": 1,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed42_none_compared_questions",
+   "lor": 9390,
+   "ml_intern": 9390,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": null,
+   "note": "Kilo row total implied 9400-10*missing"
+  },
+  {
+   "metric": "seed42_euau_missing",
+   "lor": 10,
+   "ml_intern": 10,
+   "kilo_g4": 10,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed42_euau_unmapped",
+   "lor": 0,
+   "ml_intern": 0,
+   "kilo_g4": 0,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed42_euau_zero_compared_users",
+   "lor": 1,
+   "ml_intern": 1,
+   "kilo_g4": 1,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed42_euau_compared_questions",
+   "lor": 9390,
+   "ml_intern": 9390,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": null,
+   "note": "Kilo row total implied 9400-10*missing"
+  },
+  {
+   "metric": "seed43_none_missing",
+   "lor": 0,
+   "ml_intern": 0,
+   "kilo_g4": 0,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed43_none_unmapped",
+   "lor": 0,
+   "ml_intern": 0,
+   "kilo_g4": 0,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed43_none_zero_compared_users",
+   "lor": 0,
+   "ml_intern": 0,
+   "kilo_g4": 0,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed43_none_compared_questions",
+   "lor": 9400,
+   "ml_intern": 9400,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": null,
+   "note": "Kilo row total implied 9400-10*missing"
+  },
+  {
+   "metric": "seed43_euau_missing",
+   "lor": 10,
+   "ml_intern": 10,
+   "kilo_g4": 10,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed43_euau_unmapped",
+   "lor": 0,
+   "ml_intern": 0,
+   "kilo_g4": 0,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed43_euau_zero_compared_users",
+   "lor": 1,
+   "ml_intern": 1,
+   "kilo_g4": 1,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed43_euau_compared_questions",
+   "lor": 9390,
+   "ml_intern": 9390,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": null,
+   "note": "Kilo row total implied 9400-10*missing"
+  },
+  {
+   "metric": "seed44_none_missing",
+   "lor": 0,
+   "ml_intern": 0,
+   "kilo_g4": 0,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed44_none_unmapped",
+   "lor": 0,
+   "ml_intern": 0,
+   "kilo_g4": 0,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed44_none_zero_compared_users",
+   "lor": 0,
+   "ml_intern": 0,
+   "kilo_g4": 0,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed44_none_compared_questions",
+   "lor": 9400,
+   "ml_intern": 9400,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": null,
+   "note": "Kilo row total implied 9400-10*missing"
+  },
+  {
+   "metric": "seed44_euau_missing",
+   "lor": 0,
+   "ml_intern": 0,
+   "kilo_g4": 0,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed44_euau_unmapped",
+   "lor": 0,
+   "ml_intern": 0,
+   "kilo_g4": 0,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed44_euau_zero_compared_users",
+   "lor": 0,
+   "ml_intern": 0,
+   "kilo_g4": 0,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": 0,
+   "note": ""
+  },
+  {
+   "metric": "seed44_euau_compared_questions",
+   "lor": 9400,
+   "ml_intern": 9400,
+   "kilo_g4": null,
+   "diff_lor_vs_ml": 0,
+   "diff_lor_vs_kilo": null,
+   "note": "Kilo row total implied 9400-10*missing"
+  },
+  {
+   "metric": "seed42_study_gain::llm chatbot",
+   "lor": 4.100000000000001,
+   "ml_intern": 4.0999999999999925,
+   "kilo_g4": 4.1,
+   "diff_lor_vs_ml": 8.881784197001252e-15,
+   "diff_lor_vs_kilo": 1.7763568394002505e-15,
+   "note": ""
+  },
+  {
+   "metric": "seed42_study_gain::ai agent permissions",
+   "lor": -0.00628140703517488,
+   "ml_intern": -0.006281407035180209,
+   "kilo_g4": -0.006,
+   "diff_lor_vs_ml": 5.329070518200751e-15,
+   "diff_lor_vs_kilo": 0.0002814070351748795,
+   "note": ""
+  },
+  {
+   "metric": "seed42_study_gain::llm conversational agents",
+   "lor": 6.75,
+   "ml_intern": 6.75,
+   "kilo_g4": 6.75,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": 0.0,
+   "note": ""
+  },
+  {
+   "metric": "seed42_study_gain::llm healthcare consultation",
+   "lor": -1.8366834170854247,
+   "ml_intern": -1.8366834170854163,
+   "kilo_g4": -1.837,
+   "diff_lor_vs_ml": 8.43769498715119e-15,
+   "diff_lor_vs_kilo": 0.00031658291457525856,
+   "note": ""
+  },
+  {
+   "metric": "seed42_study_gain::chatbot group chat",
+   "lor": 0.0,
+   "ml_intern": 0.0,
+   "kilo_g4": 0.0,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": 0.0,
+   "note": ""
+  },
+  {
+   "metric": "seed43_study_gain::llm chatbot",
+   "lor": 4.25,
+   "ml_intern": 4.249999999999998,
+   "kilo_g4": 4.25,
+   "diff_lor_vs_ml": 1.7763568394002505e-15,
+   "diff_lor_vs_kilo": 0.0,
+   "note": ""
+  },
+  {
+   "metric": "seed43_study_gain::ai agent permissions",
+   "lor": 2.049999999999997,
+   "ml_intern": 2.0499999999999963,
+   "kilo_g4": 2.05,
+   "diff_lor_vs_ml": 8.881784197001252e-16,
+   "diff_lor_vs_kilo": 2.6645352591003757e-15,
+   "note": ""
+  },
+  {
+   "metric": "seed43_study_gain::llm conversational agents",
+   "lor": 5.399999999999999,
+   "ml_intern": 5.3999999999999995,
+   "kilo_g4": 5.4,
+   "diff_lor_vs_ml": 8.881784197001252e-16,
+   "diff_lor_vs_kilo": 1.7763568394002505e-15,
+   "note": ""
+  },
+  {
+   "metric": "seed43_study_gain::llm healthcare consultation",
+   "lor": -2.092964824120603,
+   "ml_intern": -2.0929648241206023,
+   "kilo_g4": -2.093,
+   "diff_lor_vs_ml": 8.881784197001252e-16,
+   "diff_lor_vs_kilo": 3.517587939683153e-05,
+   "note": ""
+  },
+  {
+   "metric": "seed43_study_gain::chatbot group chat",
+   "lor": 1.0,
+   "ml_intern": 1.0000000000000009,
+   "kilo_g4": 1.0,
+   "diff_lor_vs_ml": 8.881784197001252e-16,
+   "diff_lor_vs_kilo": 0.0,
+   "note": ""
+  },
+  {
+   "metric": "seed44_study_gain::llm chatbot",
+   "lor": 4.0,
+   "ml_intern": 3.9999999999999925,
+   "kilo_g4": 4.0,
+   "diff_lor_vs_ml": 7.549516567451064e-15,
+   "diff_lor_vs_kilo": 0.0,
+   "note": ""
+  },
+  {
+   "metric": "seed44_study_gain::ai agent permissions",
+   "lor": 2.299999999999997,
+   "ml_intern": 2.300000000000002,
+   "kilo_g4": 2.3,
+   "diff_lor_vs_ml": 4.884981308350689e-15,
+   "diff_lor_vs_kilo": 2.6645352591003757e-15,
+   "note": ""
+  },
+  {
+   "metric": "seed44_study_gain::llm conversational agents",
+   "lor": 7.850000000000001,
+   "ml_intern": 7.850000000000001,
+   "kilo_g4": 7.85,
+   "diff_lor_vs_ml": 0.0,
+   "diff_lor_vs_kilo": 1.7763568394002505e-15,
+   "note": ""
+  },
+  {
+   "metric": "seed44_study_gain::llm healthcare consultation",
+   "lor": -0.75,
+   "ml_intern": -0.7499999999999896,
+   "kilo_g4": -0.75,
+   "diff_lor_vs_ml": 1.0436096431476471e-14,
+   "diff_lor_vs_kilo": 0.0,
+   "note": ""
+  },
+  {
+   "metric": "seed44_study_gain::chatbot group chat",
+   "lor": -0.8571428571428612,
+   "ml_intern": -0.8571428571428619,
+   "kilo_g4": -0.857,
+   "diff_lor_vs_ml": 6.661338147750939e-16,
+   "diff_lor_vs_kilo": 0.0001428571428612191,
+   "note": ""
+  }
+ ],
+ "max_abs_diff_lor_vs_ml": 0.04038051691318012,
+ "max_abs_diff_lor_vs_kilo": 0.0913571428571428
+}

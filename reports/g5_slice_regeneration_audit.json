@@ -1,0 +1,23 @@
+{
+ "run-20261202-full-euau-s42/00500-01000.csv": {
+  "rows": 500,
+  "stub_rows": 0,
+  "empty_final_answer": 0,
+  "dup_uuid": 0,
+  "sha256": "0b431d5bfcf10913eab363189e92184b337ac937fbda3b8824d7267a08b454c7"
+ },
+ "run-20261202-full-none-s44/00500-01000.csv": {
+  "rows": 500,
+  "stub_rows": 0,
+  "empty_final_answer": 0,
+  "dup_uuid": 0,
+  "sha256": "bdf4d9838a721e3bca6aafd9108acb8d7133a5b6961af75b91399c035f586b19"
+ },
+ "run-20261202-full-euau-s44/00000-00500.csv": {
+  "rows": 500,
+  "stub_rows": 0,
+  "empty_final_answer": 0,
+  "dup_uuid": 0,
+  "sha256": "a79cfe07acd5a348d98d3596bee3dd014dd53e653c9c3029fec630be8ff0f64b"
+ }
+}
