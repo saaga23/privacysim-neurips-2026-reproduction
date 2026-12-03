@@ -384,3 +384,12 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Fixes:** arm_run's slice-completeness is now answer-aware (a row is complete iff thought OR answer is non-empty - distinguishes kills from genuine truncations); the three corrupt merged outputs were deleted AFTER backup to the private bucket (failed-attempt preservation satisfied); the recovery rerun regenerates exactly those slices with the same run IDs, seeds and config.
 - **Launched:** detached app (g4-slice-recovery) - regenerates euau-s42 slice 2 (~\-2.7), none-s44 slice 2 (~\.4-1.9), euau-s44 slice 1 (~\-2.7), then re-evaluates all six runs (~\.2). Projected total ≈ \-30 <= \ ✓.
 - **Status:** EXECUTING SERVER-SIDE (detached).
+
+---
+
+## E-040 · 2026-12-03T09:20Z · Kilo · interim G4 statistics (pre-recovery-validation)
+- **Valid clean runs (authors' ALL_DOMAINS, unmodified scorer):** none-s42 **35.42%**, none-s43 **34.86%**, euau-s43 **36.99%** -> the fully-clean seed pair 43 gain = **+2.13 pp**.
+- **Invalid pending regeneration (slice stubs):** euau-s42 primary 37.89% was computed over 499/1,000 users (501 dropped by the authors' pipeline after the container-kill stub); none-s44 34.63% over 500/1,000; euau-s44 37.04% over 756/1,000. Per the pre-registered rule (>5% zero-compared users -> invalid) these three runs' numbers are void until their slices regenerate (in progress, detached app ap-baJV5rrLn3msWuWd7WGvIZ; ETA ~2-3 h).
+- **Recovery progress:** euau-s42 slice 1 skipped (verified complete), slice 2 regenerating (engine init 09:01 WCAT); none-s44 and euau-s44 next; six re-evaluations follow automatically.
+- **No accuracy-based decisions made** - the seed-44 continuation and the recovery were launched on operational/cost grounds only (optional-stopping rule respected).
+- **Status:** G4 continuation EXECUTING; final pre-registered statistics after the recovery completes.
