@@ -97,6 +97,12 @@ construction are used unmodified. Declared deviations from the authors' config
 
 ## License
 
-No license is added yet. The upstream author code is MIT and the author dataset
-is CC BY 4.0 with per-study source licenses; a license decision for this
-repository is deferred until the upstream licensing review is complete.
+Multi-license collection (decided 2026-12-03, G7):
+
+- **Original project code** — [MIT](LICENSE) (`scripts/LICENSE`).
+- **Original research documentation and reports** — [CC BY 4.0](reports/LICENSE_DOCS.md).
+- **Upstream materials** — their own licenses, preserved and attributed in
+  [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md): author code MIT,
+  author dataset CC BY 4.0 with per-study source licenses (MIT / CC BY / CC0 /
+  MIT / CC BY), model Apache 2.0, paper cite-only. No blanket license is
+  applied to third-party materials.
