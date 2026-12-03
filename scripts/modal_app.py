@@ -722,13 +722,23 @@ def main(stage: str = "prep", seed: int = 42, run_id: str = "", arm: str = "") -
         arm_eval.remote(arm=arm, seed=seed, run_id=run_id)
     elif stage == "g4_remaining":
         # remaining approved G4 runs (server-side sequencing; survives
-        # laptop shutdown when launched with --detach)
+        # laptop shutdown when launched with --detach). Idempotent: completed
+        # runs are skipped. Evals cover ALL six runs (runs 1-4's evaluations
+        # never ran after the overnight orchestrator failure).
         runs = [
             {"arm": "none", "seed": 44, "run_id": "run-20261202-full-none-s44"},
             {"arm": "euau", "seed": 44, "run_id": "run-20261202-full-euau-s44"},
         ]
-        done = g4_remaining.remote(runs=runs)
-        print("G4_REMAINING_DONE:", json.dumps(done, indent=1, default=str))
+        evals = [
+            {"arm": "none", "seed": 42, "run_id": "run-20261202-full-none-s42"},
+            {"arm": "euau", "seed": 42, "run_id": "run-20261202-full-euau-s42"},
+            {"arm": "none", "seed": 43, "run_id": "run-20261202-full-none-s43"},
+            {"arm": "euau", "seed": 43, "run_id": "run-20261202-full-euau-s43"},
+            {"arm": "none", "seed": 44, "run_id": "run-20261202-full-none-s44"},
+            {"arm": "euau", "seed": 44, "run_id": "run-20261202-full-euau-s44"},
+        ]
+        result = g4_remaining.remote(runs=runs, evals=evals)
+        print("G4_REMAINING_DONE:", json.dumps(result, indent=1, default=str))
     else:
         raise SystemExit("stage must be prep|smoke|full|evaluate|prep_arms|arm_run|arm_eval")
 
@@ -880,22 +890,48 @@ def arm_eval(arm: str = "none", seed: int = 42, run_id: str = "") -> None:
 
 # ---------------- G4 detached orchestration (survives laptop shutdown) ----------------
 
-@app.function(image=data_image, volumes=work_volumes, timeout=3600, cpu=2.0, memory=8192)
-def g4_remaining(runs: list) -> list:
+@app.function(image=data_image, volumes=work_volumes, timeout=28800, cpu=2.0, memory=8192)
+def g4_remaining(runs: list, evals: list) -> list:
     """Server-side sequential driver for the remaining G4 runs (user-approved scope:
-    the six primary arm runs + their evaluation). Runs the given (arm, seed,
-    run_id) list via arm_run.remote, then arm_eval.remote for each completed run.
-    Slice-level resume inside arm_run handles any interrupted attempt."""
-    done = []
+    the six primary arm runs + their evaluation). Idempotent: a run whose
+    artifacts already exist is skipped (the 'already complete' guard is treated
+    as done, not a failure); any other failure is retried once, then recorded
+    and the pipeline continues. Slice-level resume inside arm_run handles
+    interrupted attempts. Evals run for every entry in `evals` (all six runs)."""
+    done, failed = [], []
     for spec in runs:
         arm, seed, run_id = spec["arm"], spec["seed"], spec["run_id"]
         print(f"[g4_remaining] starting {run_id} ({arm}, seed {seed})", flush=True)
-        meta = arm_run.remote(arm=arm, seed=seed, run_id=run_id)
+        meta = None
+        for attempt in (1, 2):
+            try:
+                meta = arm_run.remote(arm=arm, seed=seed, run_id=run_id)
+                break
+            except SystemExit as e:
+                if "already complete" in str(e):
+                    print(f"[g4_remaining] {run_id} already complete - skipping", flush=True)
+                    meta = {"run_id": run_id, "already_complete": True}
+                    break
+                print(f"[g4_remaining] {run_id} attempt {attempt} failed: {e!r}", flush=True)
+                time.sleep(60)
+            except Exception as e:
+                print(f"[g4_remaining] {run_id} attempt {attempt} failed: {e!r}", flush=True)
+                time.sleep(60)
+        if meta is None:
+            failed.append({"run_id": run_id, "arm": arm, "seed": seed,
+                           "error": "both attempts failed - see logs"})
+            continue
         done.append({"run_id": run_id, "arm": arm, "seed": seed,
                      "wall_seconds": meta.get("wall_seconds"),
-                     "outputs_sha256": meta.get("outputs_sha256")})
+                     "outputs_sha256": meta.get("outputs_sha256"),
+                     "already_complete": bool(meta.get("already_complete"))})
         print(f"[g4_remaining] finished {run_id}", flush=True)
-    for spec in runs:
-        arm_eval.remote(arm=spec["arm"], seed=spec["seed"], run_id=spec["run_id"])
-        print(f"[g4_remaining] evaluated {spec['run_id']}", flush=True)
-    return done
+    for spec in evals:
+        arm, seed, run_id = spec["arm"], spec["seed"], spec["run_id"]
+        try:
+            arm_eval.remote(arm=arm, seed=seed, run_id=run_id)
+            print(f"[g4_remaining] evaluated {run_id}", flush=True)
+        except Exception as e:
+            print(f"[g4_remaining] evaluation failed for {run_id}: {e!r}", flush=True)
+            failed.append({"run_id": run_id, "stage": "eval", "error": repr(e)[:200]})
+    return {"completed": done, "failed": failed}
