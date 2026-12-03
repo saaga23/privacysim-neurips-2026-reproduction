@@ -417,3 +417,13 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Reviewer access verification:** Lor - public GitHub/HF readable; private-repo access NOT verifiable from here (browser-based, no linked HF account verified; documented in G5_ROLE_ASSIGNMENTS.md with three user options). ML Intern - reads via the user's authenticated Hub session; public repos readable now; private repo access to be verified after upload. No credentials sent to any agent. No Jobs/Modal/inference launched.
 - **Privacy review:** documented (manifest + G5_ROLE_ASSIGNMENTS.md) - presented to user for approval. Export stays local until then.
 - **Status:** G5 workspace READY; G6 gate BLOCKED on user approval.
+
+---
+
+## E-043 · 2026-12-03T15:27Z → 15:50Z · Kilo · G5 approved upload + reviewer access
+- **Pre-upload verification (all PASS):** export sha256 2709fc23... matches the manifest; 56,400 rows; exact 14-column schema; six runs, 1,000 pseudonymous participants; **0 original-UUID values anywhere in the export** (checked all 14 columns against the private mapping keys); case IDs span 2 arms x 3 seeds each (pairing preserved); mapping file stays local; destination private=True; folder contents minimal.
+- **Upload (user-approved):** g5_validation_cases.csv + g5_export_manifest.json + README.md (provenance) -> private HF dataset saaga/privacysim-g5-validation, upload commits d46594dd/3481da1c. **Post-upload verified:** repo private=True; uploaded sha256 matches local exactly; 56,400 rows, schema correct; no unapproved files (only the Hub-injected .gitattributes besides the three approved files). **Nothing uploaded to the public saaga/privacysim-repro.**
+- **Lor access:** fine-grained token creation NOT available programmatically (GET /api/tokens -> 401; session token = user access token 'jsut for the work', write role). Per the task's rule, the repository-scoped read-only token must be created by the USER (HF Settings -> Access Tokens -> fine-grained, repo saaga/privacysim-g5-validation, READ only) and connected inside Lor's own credential mechanism - never pasted into a conversation. Lor's access test is therefore PENDING USER SETUP (documented in validation/G5_HANDOFF_LOR.md). No broader access granted.
+- **ML Intern access:** VERIFIED - the existing authenticated session reads the private repo (hf_hub_download of the export succeeded post-upload).
+- **Handoffs:** validation/G5_HANDOFF_LOR.md (re-score brief; WAITING FOR ACCESS) + validation/G5_HANDOFF_ML_INTERN.md (statistical reconstruction brief; READY). Reviewer outputs -> reports/G5_LOR_VALIDATION.md and reports/G5_MLINTERN_VALIDATION.md.
+- **Commits:** GitHub 14fb1f2; HF mirror follows.
