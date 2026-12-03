@@ -1,6 +1,6 @@
 # PROJECT_STATE.md
 
-> **Snapshot of 2026-12-03T18:30Z (G6/G5 COMPLETE — three-way reconciliation from machine-verified artifacts; gate ledger G6 = PASS; G7 publication NOT RUN).** Maintained by Kilo. GitHub is the canonical
+> **Snapshot of 2026-12-03T20:05Z (G6 PASS preserved; G7 publication IN PREPARATION — release candidate staged + QA-tested locally, nothing public, user approvals pending).** Maintained by Kilo. GitHub is the canonical
 > home of project-control documents (this file, gate ledger, execution log,
 > decision log, code provenance). Hugging Face holds research artifacts.
 > A new session must be able to resume from this file plus
@@ -28,7 +28,7 @@
 
 - **Phase:** G4 COMPLETE — the full three-seed experiment ran and was evaluated (six arm/seed runs, 1,000/1,000 rows each, authors' scorer unmodified). **Scientific verdict:** mean persona gain **+2.1491 pp ± 0.3489 (SD_run, k=3)** — positive in all seeds, bootstrap CIs exclude 0, Wilcoxon p ≤ 0.0172; the pre-registered falsification rule does not trigger → the official claim is **SUPPORTED** for Qwen3.5-27B (v1 gain +1.88, v2 +2.49; our +2.15 sits between, closer to v2). Single-model scope only.
 - **Phase:** **G5/G6 INDEPENDENT VALIDATION — COMPLETE (2026-12-03).** Both reviewers' frozen artifacts machine-verified and reconciled: Lor's bundle (report sha256 `7d84c7b3…` exact; freeze 2026-12-03T17:10:54Z preserved; published byte-identical to the private repo `saaga/privacysim-g5-validation` @ `769e8c10…`, 17/17 readback) and ML Intern's frozen aggregate (`saaga/g5-ml-intern-reconstruction` @ `c4d39fb3…`, sha256 `897fde3f…` exact; job `6b11a2d29a452457e185f831` COMPLETED; 12/12 tests re-run locally). Full-precision three-way agreement on all core statistics (mean gain +2.1491229324562653 pp); Wilcoxon discrepancies root-caused (percent-vs-fraction per-user accuracy tie handling; Lor + ML reproduced exactly; Kilo's E-041 statistic delta ≤ 15 rank units recorded as an environment-provenance note); missingness reconciled (30 empty rows = 3 participant-runs, 3 distinct participants); six-run slice-regeneration audit PASS (all six outputs hash-verified against expected prefixes and volume records; slices reconstruct outputs byte-exactly; regenerated slices contain 0 stub rows; 1,000 unique participants per run); per-study gains agree ≤ 3.2e-4 pp; healthcare negative finding preserved (interpretation remains hypothesis-only). Deliverables: `reports/G5_RECONCILIATION.md` + `reports/g5_reconciliation_aggregate.json` + 8 diagnostic JSONs + `metadata/g5_artifact_manifest.json.md`.
-- **Current gate:** `G7 PUBLICATION` — NOT RUN (requires security review + upstream-license decision + final Space).
+- **Current gate:** `G7 PUBLICATION` — **IN PREPARATION (2026-12-03)**: security/privacy audit PASS (working tree + git history scanned; 0 secrets, 0 participant data in public candidates); upstream license audit COMPLETE (author code MIT, dataset CC BY 4.0 + per-study MIT/CC BY/CC0/MIT/CC BY, model Apache 2.0, paper cite-only; **project-wide license decision pending user**); Space release candidate BUILT and QA-TESTED locally (Gradio 6.33.0 explainer, frozen values only, number checks PASS vs frozen aggregates, 0 console errors, mobile/desktop OK); trace inventory + log manifest + draft submission record written; hackathon requirements recorded from the org page (2026-12-03: one public Space per paper, code/env/results/logs/verdict/trace, PII scrub, deadline Dec 13; **submission form TBD**). **NOTHING is public; Space not created; awaiting user approvals (license, Space creation, trace exports, submission).**
 
 ## Completed
 
@@ -77,14 +77,13 @@ Full findings with evidence: `reviews/LOR_PROTOCOL_REVIEW.md` (HF) and `docs/aud
 
 ## Next exact action
 
-1. **G7 PUBLICATION (not started):** security review, upstream-license review (G-3), final submission Space, sanitized trace publication decision (agent session traces remain unpublished; ML Intern's in-repo execution log is partial evidence only).
-2. Optional (transparency): publish the percent-vs-fraction Wilcoxon note together with the recorded scipy versions if the E-041 environment is ever reconstructed.
+1. **USER approvals (four) for G7:** (a) license decision for our original code/reports (MIT or CC BY 4.0 recommended) + ship upstream notices (MIT author code / CC BY dataset + per-study / Apache 2.0 model); (b) create the private staging Space `saaga/privacysim-qwen3-27b-reproduction` from the staged candidate; (c) export agent session traces (ML Intern Publish Trace, Lor export, Kilo UI export); (d) after review, switch Space public + submit when the form appears (TBD as of 2026-12-03).
+2. Re-check the submission form link before submission; re-verify Space config with the release-candidate manifest.
 
 
 ## Actions requiring user approval
 
-- **G4/G5 remain unapproved** — the measured ≈$22–27 (margin ≈$33–40) projection needs an explicit decision; the G3 approval covered only the ≤$5 smoke.
-- Raising the Workspace usage budget above $5 for G4 runs is a user dashboard action.
+- **G7 approvals (four):** license decision; Space creation (private staging first); agent-trace exports; public switch + submission after review. (G4/G5/G6 approvals are complete and preserved in history.)
 
 ## Recovery notes
 
