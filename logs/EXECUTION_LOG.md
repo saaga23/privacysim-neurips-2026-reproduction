@@ -375,3 +375,12 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Fixes:** orchestrator timeout 3,600 -> **28,800 s**; idempotent ('already complete' = skip); one retry per failed run then record-and-continue; evals for ALL six runs (runs 1-4's evaluations never ran). Local verification re-passed.
 - **Relaunch:** detached app **ap-b13mAQ2Da9BEr2ow0E3MOG** (2 tasks) - will skip none-s44, rerun euau-s44 from its verified checkpoint state, then evaluate all six runs. Estimated completion ~3 h.
 - **Status:** EXECUTING SERVER-SIDE.
+
+---
+
+## E-039 · 2026-12-03T08:15Z → 09:05Z · Kilo · G4 data-integrity recovery
+- **Morning analysis exposed slice corruption:** the initial G4 statistics showed 501 parse errors in euau-s42, 500 in none-s44, 244 in euau-s44 - users DROPPED by the authors' pipeline (compared=0), invalidating those runs' primary numbers per the pre-registered rule (>5% zero-compared -> invalid).
+- **Root cause (forensics):** three slice files were container-kill stubs/partials - the authors' script writes its initial checkpoint with ALL rows and EMPTY answers before generating, so interruptions leave full-length files whose row count passes a naive check: (1) euau-s42 slice 2 = pure stub (500 empty rows; +1 genuine 129,279-char truncation at position 469 - real model behaviour, kept), (2) none-s44 slice 2 = pure stub, (3) euau-s44 slice 1 partial (batch 2 of 244 rows never generated).
+- **Fixes:** arm_run's slice-completeness is now answer-aware (a row is complete iff thought OR answer is non-empty - distinguishes kills from genuine truncations); the three corrupt merged outputs were deleted AFTER backup to the private bucket (failed-attempt preservation satisfied); the recovery rerun regenerates exactly those slices with the same run IDs, seeds and config.
+- **Launched:** detached app (g4-slice-recovery) - regenerates euau-s42 slice 2 (~\-2.7), none-s44 slice 2 (~\.4-1.9), euau-s44 slice 1 (~\-2.7), then re-evaluates all six runs (~\.2). Projected total ≈ \-30 <= \ ✓.
+- **Status:** EXECUTING SERVER-SIDE (detached).
