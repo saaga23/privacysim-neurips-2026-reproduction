@@ -37,40 +37,23 @@ outputs.csv sha256 values match the Modal volume records exactly (2026-12-03).
 Backed up to the private bucket `saaga/privacysim-private/runs/…`
 (re-synced 2026-12-03 after slice recovery).
 
-## Validation export (LOCAL ONLY pending user approval)
+## Validation export (UPLOADED — user-approved 2026-12-03; visibility issue resolved)
 
 | Item | Value |
 |------|-------|
-| File | `g5_validation_cases.csv` (local: `privacysim-audit-work/g5_export/`) |
+| Original repo | private HF dataset `saaga/privacysim-g5-validation` @ `653fcfda` (upload commits `d46594dd`/`3481da1c`/`e9de801` verified in history) |
+| Mirror for ML Intern | `saaga/g5-ml-intern-reconstruction` @ `validation_input/g5_validation_cases.csv` (server-side Xet copy; repo private) |
+| File | `g5_validation_cases.csv` |
 | Rows | 56,400 (6 runs × 9,400 questions) |
 | Participants | 1,000 (pseudonymous; stable case IDs preserve arm/seed pairing) |
-| Destination (after approval) | private HF dataset `saaga/privacysim-g5-validation` (created, private, empty) |
-| sha256 | `2709fc23a638cede…` (full value frozen at upload time in the upload commit) |
+| sha256 (download-back verified from BOTH locations) | `2709fc23a638cedef96f0608654a16f7f1f78788f784dc940e749d4bec22f203` |
 | Manifest | `g5_export_manifest.json` (field classification + provenance) |
-| UUID mapping | `uuid_mapping_PRIVATE.json` — **never uploaded, Kilo only** |
+| UUID mapping | NOT uploaded (Kilo-local + private bucket only) |
 
-## Kilo's G4 statistics (comparison target, not reviewer input)
+**Visibility resolution (2026-12-03, E-045):** the export was always present and
+downloadable in the original private repo (fresh authenticated readback
+verified). ML Intern's 404 was an unauthenticated/other-identity read — private
+repos are invisible without saaga-authorized credentials. The mirror into ML
+Intern's own repo (where its session demonstrably has access) removes the
+blocker without any permission expansion.
 
-`reports/g4_statistics.json` (GitHub `bbc683f`): mean gain +2.1491 pp,
-SD_run 0.3489, 2×SD 0.6979, gains +1.81/+2.13/+2.51, bootstrap CIs and
-Wilcoxon per seed. Reviewers re-derive these from the export and report
-discrepancies vs these numbers.
-
-## Trackio aggregate records (verified 2026-12-03)
-
-| Run | Trackio run UUID | status |
-|-----|------------------|--------|
-| schema-registration | `0c157592b40a4eceb519579a8f3fa44a` | completed |
-| workspace smoke (`run-20261202-smk42`) | `bf442491540143ceab610ad2f3700f2e` | completed |
-| none-s42 | `c28426fe878f4a8790b7d8c94d90a440` | completed |
-| euau-s42 | `c6284e816fcf4c559a4ec7800022d061` | completed |
-| none-s43 | `fb9ba58fa61844c79db2345280649028` | completed |
-| euau-s43 | `8e1e7cd63eea4b29ba52814b58879f8a` | completed |
-| none-s44 | `04ffed10b0324e2bb609271a7ae81348` | completed |
-| euau-s44 | `f5c015e4c6624cfdae096286d86ac81e` | completed |
-
-## Reports (deliverables of G5)
-
-- `reports/G5_LOR_VALIDATION.md` — Lor (to be produced)
-- `reports/G5_MLINTERN_VALIDATION.md` — ML Intern (to be produced)
-- `reports/G5_RECONCILIATION.md` — Kilo (after reviewers report)
