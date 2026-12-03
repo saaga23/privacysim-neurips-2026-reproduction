@@ -406,3 +406,14 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Artifacts:** GitHub reports/g4_report.md + g4_statistics.json; raw outputs stay on the private volume + private bucket (saaga/privacysim-private, re-synced post-recovery).
 - **Commits:** GitHub main (this commit); HF mirror follows.
 - **Kilo process note:** a long read-loop on gates/GATE_LEDGER.md wasted time before this entry - the Read tool kept serving a cached 14-line window; resolved by editing directly from known committed text (documented for transparency).
+
+---
+
+## E-042 · 2026-12-03T15:02Z → 15:40Z · Kilo · G5 independent-validation workspace preparation
+- **G4 evidence verification (for G5):** six run manifests verified on the volume (correct seeds/arms/evaluations); the three regenerated slices confirmed as the versions used in the final evaluation (recovered outputs.csv sha256 match the volume records exactly: euau-s42 7ac38b7a..., none-s44 da7e38d7..., euau-s44 bf031df6...); g4_statistics.json recomputation matches the report exactly (mean gain +2.1491 pp, SD_run 0.3489, 2xSD 0.6979); Trackio aggregate records backfilled for all six runs (schema-registration + smoke + six G4 runs = 8 project runs, all verified via the space read-API). No experiment rerun.
+- **Validation workspace (GitHub @ b14d8cd):** validation/G5_PLAN.md, validation/G5_ROLE_ASSIGNMENTS.md, validation/G5_EVIDENCE_INDEX.md - reviewer responsibilities (Lor: re-score + scientific assessment; ML Intern: independent statistical reconstruction; Kilo: integrity + coordination).
+- **Validation dataset:** built LOCALLY at privacysim-audit-work/g5_export/ - g5_validation_cases.csv (56,400 per-question rows = 6 runs x 9,400 questions; 1,000 pseudonymous participants; stable uuid5 case IDs preserving arm/seed pairing; fields: case_id, participant_pseudonym, study, question_id, arm, seed, run_id, gt_value, gt_raw_label, model_value, model_answer_token, parse_ok, model_mapped, gt_mapped); g5_export_manifest.json (field classification + provenance); sha256 2709fc23... recorded. uuid_mapping_PRIVATE.json kept local (never uploaded). **NOT uploaded anywhere - pending user approval.**
+- **Destination prepared:** private HF dataset repo saaga/privacysim-g5-validation created (private=True, empty; no suitable existing repo found - checked GitHub saaga23 + HF saaga).
+- **Reviewer access verification:** Lor - public GitHub/HF readable; private-repo access NOT verifiable from here (browser-based, no linked HF account verified; documented in G5_ROLE_ASSIGNMENTS.md with three user options). ML Intern - reads via the user's authenticated Hub session; public repos readable now; private repo access to be verified after upload. No credentials sent to any agent. No Jobs/Modal/inference launched.
+- **Privacy review:** documented (manifest + G5_ROLE_ASSIGNMENTS.md) - presented to user for approval. Export stays local until then.
+- **Status:** G5 workspace READY; G6 gate BLOCKED on user approval.
