@@ -721,11 +721,13 @@ def main(stage: str = "prep", seed: int = 42, run_id: str = "", arm: str = "") -
     elif stage == "arm_eval":
         arm_eval.remote(arm=arm, seed=seed, run_id=run_id)
     elif stage == "g4_remaining":
-        # remaining approved G4 runs (server-side sequencing; survives
-        # laptop shutdown when launched with --detach). Idempotent: completed
-        # runs are skipped. Evals cover ALL six runs (runs 1-4's evaluations
-        # never ran after the overnight orchestrator failure).
+        # slice-corruption recovery: three slices were container-kill stubs
+        # (euau-s42 slice 2, none-s44 slice 2, euau-s44 slice 1); their corrupt
+        # merged outputs were deleted after backup to the private bucket. This
+        # rerun regenerates exactly those slices (same run IDs, config, seeds)
+        # and then evaluates all six runs.
         runs = [
+            {"arm": "euau", "seed": 42, "run_id": "run-20261202-full-euau-s42"},
             {"arm": "none", "seed": 44, "run_id": "run-20261202-full-none-s44"},
             {"arm": "euau", "seed": 44, "run_id": "run-20261202-full-euau-s44"},
         ]
@@ -830,12 +832,24 @@ def arm_run(arm: str = "none", seed: int = 42, run_id: str = "") -> dict:
         slice_path = slices_dir / f"{start:05d}-{end:05d}.csv"
         if slice_path.exists():
             try:
-                if len(pd.read_csv(slice_path)) == end - start:
-                    print("slice complete, skipping:", slice_path.name)
-                    continue
+                # completeness = every row has model content. A row is complete
+                # if the thought OR the answer is non-empty (a truncated
+                # generation legitimately has an empty parsed answer but a
+                # real thought; a container kill leaves BOTH empty - the
+                # authors' initial checkpoint writes all rows with empty
+                # answers, so row COUNT alone is not evidence of completion;
+                # observed in run euau-s42/none-s44 stubs, 2026-12-02/03).
+                sdf = pd.read_csv(slice_path, keep_default_na=False)
+                if len(sdf) == end - start and {"model_thoughts", "final_answer"} <= set(sdf.columns):
+                    th = sdf["model_thoughts"].astype(str).str.strip().str.lower()
+                    an = sdf["final_answer"].astype(str).str.strip().str.lower()
+                    dead = ((th == "") | (th == "nan")) & ((an == "") | (an == "nan"))
+                    if not bool(dead.any()):
+                        print("slice complete, skipping:", slice_path.name)
+                        continue
+                print("incomplete slice found - rerunning from scratch:", slice_path.name)
             except Exception:
-                pass
-            print("incomplete slice found - rerunning from scratch:", slice_path.name)
+                print("unparseable slice found - rerunning from scratch:", slice_path.name)
         t_s = time.time()
         _run([
             "python", "src/user_simulation.py",
