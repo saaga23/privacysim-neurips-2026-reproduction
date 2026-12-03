@@ -365,3 +365,13 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Backup:** private bucket verified (401/404 anonymous = raw outputs not public); runs 1-5 complete artifacts + g4-inputs + smoke dir backed up; run 6 mid-flight - final re-sync after completion.
 - **Status:** healthy; the detached orchestrator will complete slice 2, merge outputs and run the evaluations without any local machine.
 - **Next session resume point:** confirm run 6 complete (volume: /runs/run-20261202-full-euau-s44/outputs.csv + run_meta.json) -> re-sync the private bucket -> combined statistical analysis (Part 7) -> G4 verdict.
+
+---
+
+## E-038 · 2026-12-03T07:35Z → 08:45Z · Kilo · overnight forensics + orchestrator hardening + relaunch
+- **Overnight finding:** the detached orchestrator (ap-522zvpdbaxHzwAVrhBop2g) died at 22:10:41Z: (1) its own 3,600 s function timeout killed it mid-pipeline (none-s44 generation alone needs ~1-1.5 h; a seed pair ~2-2.5 h), and (2) the input retry then crashed on the already-complete none-s44 ('refusing to overwrite' guard) - the orchestrator was not idempotent. euau-s44 was left with a partial slice 1 (12.4 MB vs complete ~20.5 MB); no evaluations ran.
+- **none-s44 integrity verified:** outputs.csv = 1,000 rows, sha256 a35eda11... matches outputs_sha256.txt; completed via the earlier detached attempt (ap-mNE8WXNX7exMxb4ZSlefpQ, .62 GPU - the 3,600 s orchestrator timeout killed it mid-pipeline, but its committed slices/outputs survived on the volume) + a merge-only invocation (wall 2.6 s).
+- **Budget:** cycle total **\.5291**; remaining vs \ = **\.47**; euau-s44 rerun ≈ \-5 + evals ≈ \.2 -> projected total ≈ **\-28 <= \** ✓.
+- **Fixes:** orchestrator timeout 3,600 -> **28,800 s**; idempotent ('already complete' = skip); one retry per failed run then record-and-continue; evals for ALL six runs (runs 1-4's evaluations never ran). Local verification re-passed.
+- **Relaunch:** detached app **ap-b13mAQ2Da9BEr2ow0E3MOG** (2 tasks) - will skip none-s44, rerun euau-s44 from its verified checkpoint state, then evaluate all six runs. Estimated completion ~3 h.
+- **Status:** EXECUTING SERVER-SIDE.
