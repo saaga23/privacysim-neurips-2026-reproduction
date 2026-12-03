@@ -1,6 +1,6 @@
 # PROJECT_STATE.md
 
-> **Snapshot of 2026-12-02T13:35Z (G3 PASSED — smoke complete, pipeline validated).** Maintained by Kilo. GitHub is the canonical
+> **Snapshot of 2026-12-03T14:55Z (G4 PASSED — full three-seed experiment complete; the official claim is NOT falsified and is SUPPORTED for Qwen3.5-27B).** Maintained by Kilo. GitHub is the canonical
 > home of project-control documents (this file, gate ledger, execution log,
 > decision log, code provenance). Hugging Face holds research artifacts.
 > A new session must be able to resume from this file plus
@@ -26,8 +26,8 @@
 
 ## Current phase and gate
 
-- **Phase:** G3 COMPLETE — the bounded GPU smoke test ran successfully inside the approved ceiling; pipeline validated end-to-end. **G4 COST_APPROVAL is next and requires a separate user decision** on the measured numbers.
-- **Current gate:** `G4 COST_APPROVAL` — **BLOCKED** pending user approval. Measured projection (R-7): ≈ **$22–27** for the 3-seed full experiment (1.5× margin ≈ $33–40) at the verified $2.689/h rate. G3 SMOKE_TEST **PASS** (2026-12-02, E-027). G2 remains **PASS** with frozen evidence.
+- **Phase:** G4 COMPLETE — the full three-seed experiment ran and was evaluated (six arm/seed runs, 1,000/1,000 rows each, authors' scorer unmodified). **Scientific verdict:** mean persona gain **+2.1491 pp ± 0.3489 (SD_run, k=3)** — positive in all seeds, bootstrap CIs exclude 0, Wilcoxon p ≤ 0.0172; the pre-registered falsification rule does not trigger → the official claim is **SUPPORTED** for Qwen3.5-27B (v1 gain +1.88, v2 +2.49; our +2.15 sits between, closer to v2). Single-model scope only.
+- **Current gate:** `G5 INDEPENDENT_VALIDATION` — **NOT RUN**: Lor/ML Intern re-scoring of the persisted outputs before any publication. G6 PUBLICATION (incl. security review + upstream license decision) after that.
 
 ## Completed
 

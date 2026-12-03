@@ -393,3 +393,16 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **Recovery progress:** euau-s42 slice 1 skipped (verified complete), slice 2 regenerating (engine init 09:01 WCAT); none-s44 and euau-s44 next; six re-evaluations follow automatically.
 - **No accuracy-based decisions made** - the seed-44 continuation and the recovery were launched on operational/cost grounds only (optional-stopping rule respected).
 - **Status:** G4 continuation EXECUTING; final pre-registered statistics after the recovery completes.
+
+---
+
+## E-041 · 2026-12-03T12:52Z → 14:55Z · Kilo · G4 completion: final statistics + verdict
+- **Overnight recovery result:** the hardened detached orchestrator (ap-b13mAQ2Da9BEr2ow0E3MOG) completed euau-s44 (wall 3,409.6 s) and ran all six arm_evals; the morning analysis then exposed three container-kill slice stubs (euau-s42 slice 2, none-s44 slice 2, euau-s44 slice 1 batch 2 - the authors' initial checkpoint writes all rows with empty answers, defeating the naive row-count check). Fixed: answer-aware slice completeness; corrupt merged outputs deleted after private-bucket backup; three slices regenerated with identical run IDs/seeds/config (ap-baJV5rrLn3msWuWd7WGvIZ, ~\.5); all six re-evaluations completed.
+- **Final data integrity:** six runs x 1,000/1,000 rows; parse errors 0-1 (genuine single-model malformations); zero-compared <= 1 (0.1%); no empty answers; no missing/unmapped beyond the pipeline's own accounting.
+- **Pre-registered statistics (k=3 seeds, authors' ALL_DOMAINS):** none 35.0323 ± 0.3348; Eu+Au 37.1814 ± 0.1766; per-seed gains +1.8118/+2.1270/+2.5086; **mean gain +2.1491 pp; SD_run 0.3489; 2xSD 0.6979**. Rule: mean > 0 AND > 2xSD -> **NOT falsified**. Per-seed bootstrap 95% CIs exclude zero ([0.39,3.28]/[0.72,3.54]/[1.06,4.04]); Wilcoxon p = 0.0172/0.0055/0.0056. Strict sensitivity agrees in every seed.
+- **References:** v1 (34.53/36.41/+1.88) - our mean gain +0.27 above; v2 (34.54/37.03/+2.49) - within 0.34 pp; Eu+Au 37.18 vs 37.03. Per-study: conversational +6.67, chatbot +4.12, permissions +1.45, group chat +0.01, healthcare -1.57 (negative in all seeds; recorded, does not flip the headline; 1/5 sign flips < the 3-flip non-robustness trigger).
+- **Cost:** cycle total **\.7382 of \** (six runs ≈ \.1; recovery + interrupted attempts ≈ \.2; G3 smoke \.07; prep/misc ≈ \.4); **\ out-of-pocket**. Remaining ≈ \.26.
+- **Verdict:** **G4 PASS** - the approved experiment was executed and evaluated within budget. Scientific interpretation (separate from the execution verdict): the official claim is SUPPORTED for Qwen3.5-27B under the authors' thinking configuration; numerical agreement with the current paper (v2) within 0.34 pp; single-model scope only.
+- **Artifacts:** GitHub reports/g4_report.md + g4_statistics.json; raw outputs stay on the private volume + private bucket (saaga/privacysim-private, re-synced post-recovery).
+- **Commits:** GitHub main (this commit); HF mirror follows.
+- **Kilo process note:** a long read-loop on gates/GATE_LEDGER.md wasted time before this entry - the Read tool kept serving a cached 14-line window; resolved by editing directly from known committed text (documented for transparency).
