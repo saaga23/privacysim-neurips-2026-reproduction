@@ -78,3 +78,11 @@ PDF updated to Rev 1.1 (sha256 aeb33132dec1237f86f0329a368e733d4331efca0743bdb72
 | PDF Rev 1.1 consistency with Space | PASS | 12 pages; key values/shas/job-id verified present in the rendered text |
 | Public release / submission | NOT DONE (boundary held) | no visibility change, no public repo change, no GPU, no submission |
 
+## G7 runner coverage + paid-compute safety review (2026-12-03, E-052)
+
+- **Coverage:** 23/23 CPU tests pass (unittest, mocked interfaces, synthetic SYNTH-* fixtures). Every one of the 8 stages now exercised INDEPENDENTLY (not only via the order assertion): S1/S2 pins+audit (2 tests), S3 prompt construction incl. two-arm validation + builder failure (2), S4 paid gate (6 tests), S5 persistence + checkpoint restoration + tamper/interrupt detection (3), S6 scorer invocation/failure (1), S7 aggregation + pre-registered rule incl. falsified branch + aggregate↔manifest consistency (3), S8 manifest missing-files + privacy (2), plus 4 orchestration tests (success order, downstream blocking on prompts failure and on GPU failure, dry-run safety without credentials).
+- **Paid-compute authorisation (new):** stage 4 is triple-gated — (a) env credentials, (b) explicit --allow-paid-compute, (c) --max-budget/PRIVACYSIM_MAX_BUDGET_USD strictly positive; preflight prints hardware/workload/rate/estimate vs budget; refuses missing/unparsable/below-budget (never invokes Modal); dry-run needs no credentials; the Gradio Space never calls stage 4 and never auto-provisions hardware.
+- **Windows newline fix:** slice-vs-final byte check now LF-normalizes both sides (matches the G5 Phase-7 audit basis); the outputs_sha256.txt record stays the raw-byte hash.
+- **Documentation:** RUN_EXPERIMENT.md rewritten (dry-run command, explicit paid command, env vars, hardware, measured cost + limitations, output locations, recovery behaviour, public/private output split, explicit statement that the mocked test does not establish real GPU generation).
+- **Frozen results unchanged:** g4_statistics.json, ML aggregate (897fde3f… exact), Lor frozen (8a7a92d8…) re-hashed — identical. Space private @ c8d12567 (40 files); final secret/PII scan 0 hits; no paid compute launched.
+
