@@ -43,3 +43,23 @@ record; nothing public has been switched on.
   commit-anchored / historical-unavailable / pending).
 - **Privacy:** pack stays local; NOT uploaded to any public repo.
 
+## G7 compliance gap audit + corrections (2026-12-03, E-050)
+
+| Item | Status | Evidence |
+|---|---|---|
+| A: dataset question counts corrected (healthcare 10, permissions 10, chatbot 10, group chat 7, conversational 10 → 9,400 rows/run) | DONE | audited from the pinned export (56,400 rows): 12,000/12,000/8,400/12,000/12,000 per study |
+| B: generation totals clarified (2,000/seed-pair × 3 = 6,000) | DONE | PDF p.2/p.4 |
+| C: export in BOTH private repos stated | DONE | PDF p.3 + privacy map |
+| D: scorer semantics (intersection denominator; unanswered excluded; strict = missing wrong) | DONE | PDF p.7 |
+| E: statistical origin labels; exact χ² formula (CI for σ at k=3: [0.18, 2.19] pp via χ²₀.₀₂₅,₂=0.0506); exploratory label; decision rule untouched | DONE | PDF p.6/p.12 (bound verified numerically before insertion) |
+| F: per-run actual config table from run_meta.json ×6 (walls 1,564-6,962 s; deviations + identical-to-authors listed) | DONE | PDF p.4 + metadata/generation_config_table.json in the Space |
+| G: internal G5/G6 → official VERIFIED mapping (directional claim, disclosures; not all 8 models) | DONE | PDF p.6 |
+| End-to-end runner in the Space | DONE (safe paths tested: py_compile 0, dry-run 0; no inference launched) | run_experiment.py + run_config.toml + RUN_EXPERIMENT.md @ Space |
+| Sanitized per-run log bundle | DONE | logs/runs/*.sanitized.json ×6 + BUNDLE_README.json (original vs reconstructed labelled; ephemeral gap declared) |
+| Organiser questions prepared | DONE | draft_submission_record.json rev 3 (org-Space acceptability, structured-log acceptability, deadline timezone) |
+| Admin checks | DONE (read-only) | account saaga write-role; org member=True; org Space publishing verified working; form still TBD |
+| Trace export instructions for owner | DONE | metadata/TRACE_EXPORT_INSTRUCTIONS.md in the Space; no trace published; no user-only action simulated |
+| Final secret/privacy scan | PASS | 0 hits across Space staging + PDF sources after removing a stray dry-run clone; Space verified 38 files, no upstream/.git leakage |
+| Public release / submission | NOT DONE (boundary held) | Space remains private @ ec607d29; nothing submitted |
+
+PDF updated to Rev 1.1 (sha256 aeb33132dec1237f86f0329a368e733d4331efca0743bdb72d5388f473327f42, 12 pages); Rev 1.1 copy saved to Downloads under ..._rev1.1.pdf because the owner has Rev 1.0 open in a viewer (overwrite blocked by file lock — replace both files when convenient).
