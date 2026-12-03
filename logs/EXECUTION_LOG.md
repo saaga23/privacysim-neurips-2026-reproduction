@@ -427,3 +427,14 @@ Agents: Kilo unless stated. Cost: $0 unless noted.
 - **ML Intern access:** VERIFIED - the existing authenticated session reads the private repo (hf_hub_download of the export succeeded post-upload).
 - **Handoffs:** validation/G5_HANDOFF_LOR.md (re-score brief; WAITING FOR ACCESS) + validation/G5_HANDOFF_ML_INTERN.md (statistical reconstruction brief; READY). Reviewer outputs -> reports/G5_LOR_VALIDATION.md and reports/G5_MLINTERN_VALIDATION.md.
 - **Commits:** GitHub 14fb1f2; HF mirror follows.
+
+---
+
+## E-044 · 2026-12-03T16:05Z → 16:45Z · Kilo · G5 discrepancy resolution + ML Intern script execution attempt
+- **Private repo verified via the authenticated saaga identity:** EXISTS, private=True, revision e9de80116c01, files (.gitattributes, README.md, g5_export_manifest.json, g5_validation_cases.csv); upload commits d46594dd24e4/3481da1c53fc/e9de80116c01 all present. **ML Intern's 404 reproduced as an unauthenticated read:** anonymous GET -> 401/404 (private repos are invisible without auth) - the earlier 'ML Intern access VERIFIED' record was verified via the Kilo/user session, NOT ML Intern's own session; the contradictory records corrected here.
+- **Local export verified:** full sha256 2709fc23a638cedef96f0608654a16f7f1f78788f784dc940e749d4bec22f203; 56,400 rows; 14 columns; six runs; seeds 42/43/44; arms none/euau; 1,000 participants; provenance intact.
+- **ML Intern script retrieved:** HF dataset saaga/g5-ml-intern-reconstruction @ 66997ba041a76ad5eec24b92ba484c864759a2c9; g5_reconstruction.py sha256 88a93d37c0972603da1bdbb64d55baa8152137d997ff47001e703e9bd95031a5 (+ G5_RUNBOOK.md, G5_MLINTERN_VALIDATION.md).
+- **Script inspection vs checklist:** uses the pinned authors' scorer functions; rederives mappings from raw tokens and checks exported fields for disagreements; primary (authors' ALL_DOMAINS semantics) and strict estimators implemented; missing/unmapped/parse separated; no row-level output; no dataset modification. TWO DEFECTS FOUND: (1) stratified_paired_bootstrap pivots a single-arm run and indexes both arm columns -> KeyError (empirically confirmed); (2) equal_weighted has no arm filter - its none/euau entries would return identical mixed-arm values.
+- **Execution (frozen RNG D-018 recorded before the run):** exit 1, KeyError 'previous_experiences+privacy_attitudes' at line 257 (via line 336). **No g5_aggregate.json produced.** Anti-anchoring preserved: nothing was compared against the G4 report.
+- **Returned to ML Intern via the shared private route:** G5_EXECUTION_REPORT.md uploaded to saaga/privacysim-g5-validation (crash + findings + requested fix scope: seed-level pivot for the bootstrap/paired gains; arm filter for equal_weighted; estimators, RNG, reps, stratification unchanged).
+- **Status:** G6 blocked on ML Intern's script correction. Kilo did NOT modify the independent script.
