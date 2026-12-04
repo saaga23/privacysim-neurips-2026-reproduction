@@ -86,3 +86,17 @@ PDF updated to Rev 1.1 (sha256 aeb33132dec1237f86f0329a368e733d4331efca0743bdb72
 - **Documentation:** RUN_EXPERIMENT.md rewritten (dry-run command, explicit paid command, env vars, hardware, measured cost + limitations, output locations, recovery behaviour, public/private output split, explicit statement that the mocked test does not establish real GPU generation).
 - **Frozen results unchanged:** g4_statistics.json, ML aggregate (897fde3f… exact), Lor frozen (8a7a92d8…) re-hashed — identical. Space private @ c8d12567 (40 files); final secret/PII scan 0 hits; no paid compute launched.
 
+## G7 Lor session-trace ingestion (2026-12-04, E-053) — NO PUBLICATION
+
+| Check | Status | Evidence |
+|---|---|---|
+| Archive located + verified | DONE | Downloads\Lor_PrivacySIM_Complete_Session_Trace_Handoff.zip (1,186,375 B; sha256 8934d427…bae; 188 entries; CRC clean; no traversal/executables/symlinks) |
+| Native session trace | **VERIFIED** | session_6b65cffb_events_SANITIZED.jsonl: 653 valid JSONL events (2026-12-01T20:37:45.274Z → 2026-12-04T10:06:37.173Z); 17 user + 17 assistant messages; 151 tool calls (shell 118/read 9/write 13/shell_session 8/edit 3); 150 tool results (1 in-flight at cut-off); 99 reasoning events redacted by design; 117/117 shell logs; 7/7 truncated-output files |
+| Completeness limits | DOCUMENTED | events after the export cut-off absent (documented, not fabricated); 4 non-project Lor sessions excluded by Lor; zero pseudonym overlap vs the export's 1,000 participants |
+| Frozen evidence re-verified from this ZIP | DONE | report sha 7d84c7b3…930b exact; frozen SHA256SUMS 6/6; package SHA256SUMS 187/187; FROZEN_AT 2026-12-03T17:10:54Z; export sha 2709fc23…; scorer 2429c8a1 |
+| Privacy | PASS | Lor first pass 348 redactions; Kilo second pass 1,667 local-username redactions (godwinsunday11223 → [REDACTED: LOCAL USERNAME]); originals untouched; sanitized copies byte-compared (only-diff = username); package SHA256SUMS self-check 172/172 |
+| Evidence package | DONE | privacysim-audit-work/lor_g7_evidence/ (172 files, ARTIFACT_MANIFEST + SHA256SUMS) |
+| Private HF staging | DONE | saaga/privacysim-repro-traces created PRIVATE @ eb6de760 (7 files in lor_privacysim_session/, readback 7/7 byte-identical) |
+| Trace inventory | UPDATED | agent-trace matrix: Lor native trace VERIFIED; ML Intern + Kilo traces still PENDING owner exports |
+| Boundary | HELD | no visibility change, no public repo push of traces, Space still private, no inference/compute |
+
