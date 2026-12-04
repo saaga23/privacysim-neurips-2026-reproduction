@@ -100,3 +100,21 @@ PDF updated to Rev 1.1 (sha256 aeb33132dec1237f86f0329a368e733d4331efca0743bdb72
 | Trace inventory | UPDATED | agent-trace matrix: Lor native trace VERIFIED; ML Intern + Kilo traces still PENDING owner exports |
 | Boundary | HELD | no visibility change, no public repo push of traces, Space still private, no inference/compute |
 
+## G7 trace rendering + ML Intern trace integration (2026-12-04, E-054) — NO PUBLICATION
+
+| Check | Status | Evidence |
+|---|---|---|
+| Lor dataset readback | PASS | 7/7 files vs ingestion manifest; private=True; revision 2b40905d (after STS uploads); native JSONL intact (653 events) |
+| Lor STS derivative | DONE | lor_session_sts.jsonl (393 lines), schema-validated; mapping report (653 -> 392 + 261 excluded: 99 reasoning/143 metrics/18 extension/1 tool-definitions); no fake result for the in-flight call |
+| Lor completeness line | DONE | 'Native trace verified — partial coverage, cutoff documented.' added to the dataset completeness report |
+| Lor privacy reconciliation | PASS | 1,685 detected = 1,667 replaced (19 sanitized copies) + 18 in private-only files never packaged; trace files 0 username; 0 pseudonym overlap; two passes (348 Lor + 1,667 Kilo) |
+| ML Intern source | VERIFIED | 6b0dc8b03d71be06a6a5d9c3-reproduce-or-falsify-this-claim.json (2,827,703 B; sha acf277cb...); filename note d9c vs d9c3 resolved |
+| ML Intern classification | VERIFIED NATIVE TRACE | chat-ui-conversation-trace v1; 27 messages (1 sys/11 user/15 assistant), 98+38 tool calls, 205 tool-result outputs via updates, 6 agentRuns, 13 services (six G4 GPU runs); all cross-checks PASS (job IDs/commits/hashes/file sizes) |
+| ML Intern privacy | PASS (critical finding fixed) | one tool output contained raw participant validation rows (original UUIDs + pseudonyms + labels); rule R1 redacted (counted marker, event preserved); post-scan 0 overlap, 0 rows; no credentials/emails/usernames found |
+| ML Intern package | DONE | ml_intern_trace_g7_evidence/ (8 files): original (untouched) + sanitized derivative + STS (464 lines, 232 calls/205 results) + REDACTION_MANIFEST + AUTHENTICITY_REPORT + README + SHA256SUMS |
+| Private staging | DONE | saaga/privacysim-repro-traces private @ 01d054db; lor_privacysim_session/ + mlintern_privacysim_session/ uploaded; readback verified |
+| Data Studio render test | BLOCKED (diagnosed) | web app needs interactive login (token cookie insufficient; private pages 404); datasets-server 501/404 for this private dataset (control public mirror 200). Schema-validated only; NO render claim. Diagnosis + owner paths in sts_render_verification_report.json |
+| Award eligibility | ASSESSED | G7_AWARD_ELIGIBILITY.md: build entry required for ANY award; Best Explainer needs single-page/one-screen/README-by-owner; recommendation Option 1 (rework existing Space default view) vs Option 2 (Open Artifact); one-Space-per-paper respected |
+| Org page recheck | DONE | v20: deadline Dec 13 23:59 AoE (published); submission form opens Dec 5; no-build-no-award rule; PII scrub required for eligible submissions |
+| Boundary | HELD | dataset private; Space private; no public trace push; no inference/compute |
+
